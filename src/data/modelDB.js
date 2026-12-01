@@ -164,6 +164,9 @@ const modelDB = [
   { brand: 'Samsung', model: 'Galaxy F34', page: '/samsung-repair', issues: ['屏幕更换', '电池更换'] },
 
   // === Huawei ===
+  { brand: 'Huawei', model: 'Mate X8', page: '/huawei-repair', issues: ['内屏更换', '外屏更换', '铰链维修', '电池更换'] },
+  { brand: 'Huawei', model: 'Mate 90 Air', page: '/huawei-repair', issues: ['屏幕更换', '电池更换', '摄像头维修'] },
+  { brand: 'Huawei', model: 'Mate XT 2 非凡大师', page: '/huawei-repair', issues: ['内屏更换', '外屏更换', '铰链维修', '电池更换'] },
   { brand: 'Huawei', model: 'Mate 90 Pro Max', page: '/huawei-repair', issues: ['屏幕更换', '电池更换', '后盖更换', '摄像头维修'] },
   { brand: 'Huawei', model: 'Mate 90 Pro', page: '/huawei-repair', issues: ['屏幕更换', '电池更换', '摄像头维修'] },
   { brand: 'Huawei', model: 'Mate 90', page: '/huawei-repair', issues: ['屏幕更换', '电池更换'] },
@@ -241,9 +244,11 @@ const modelDB = [
   { brand: 'Huawei', model: 'Nova Y90', page: '/huawei-repair', issues: ['屏幕更换', '电池更换'] },
   { brand: 'Huawei', model: 'Nova Y70', page: '/huawei-repair', issues: ['屏幕更换', '电池更换'] },
   { brand: 'Huawei', model: 'MatePad Pro', page: '/tablet-repair', issues: ['屏幕碎', '电池不耐用'] },
+  { brand: 'OPPO', model: 'OPPO Pad Air6', page: '/tablet-repair', issues: ['屏幕碎', '电池不耐用'] },
   { brand: 'OPPO', model: 'OPPO Pad 6', page: '/tablet-repair', issues: ['屏幕碎', '电池不耐用'] },
   { brand: 'Huawei', model: 'MatePad Air', page: '/tablet-repair', issues: ['屏幕碎', '电池不耐用'] },
   { brand: 'Huawei', model: 'MatePad 11', page: '/tablet-repair', issues: ['屏幕碎', '电池不耐用', '充电口坏'] },
+  { brand: 'Huawei', model: 'MateBook Fold S', page: '/computer-repair', issues: ['屏幕更换', '铰链维修', '电池更换'] },
   { brand: 'Huawei', model: 'MateBook X Pro', page: '/computer-repair', issues: ['屏幕更换', '电池更换', '系统重装'] },
   { brand: 'Huawei', model: 'MateBook 14', page: '/computer-repair', issues: ['屏幕更换', '电池更换'] },
   { brand: 'Huawei', model: 'MateBook 16', page: '/computer-repair', issues: ['屏幕更换', '电池更换'] },
@@ -261,6 +266,7 @@ const modelDB = [
   { brand: 'Xiaomi', model: 'Xiaomi 17 Pro', page: '/xiaomi-repair', issues: ['屏幕更换', '电池更换', '摄像头维修'] },
   { brand: 'Xiaomi', model: 'Xiaomi 17', page: '/xiaomi-repair', issues: ['屏幕更换', '电池更换'] },
   { brand: 'Xiaomi', model: 'Xiaomi 17T', page: '/xiaomi-repair', issues: ['屏幕更换', '电池更换'] },
+  { brand: 'Xiaomi', model: 'Redmi K100', page: '/xiaomi-repair', issues: ['屏幕更换', '电池更换', '主板维修', '刷机'] },
   { brand: 'Xiaomi', model: 'Redmi K100 Pro Max', page: '/xiaomi-repair', issues: ['屏幕更换', '电池更换', '主板维修', '刷机'] },
   { brand: 'Xiaomi', model: 'Redmi K100 Pro', page: '/xiaomi-repair', issues: ['屏幕更换', '电池更换', '主板维修', '刷机'] },
   { brand: 'Xiaomi', model: 'Redmi 17 5G', page: '/xiaomi-repair', issues: ['屏幕更换', '电池更换'] },
@@ -339,6 +345,8 @@ const modelDB = [
   { brand: 'OPPO', model: 'OPPO K15 Pro', page: '/oppo-repair', issues: ['屏幕更换', '电池更换'] },
   { brand: 'OPPO', model: 'OPPO K15 Pro+', page: '/oppo-repair', issues: ['屏幕更换', '电池更换', '后盖更换'] },
   { brand: 'OPPO', model: 'OPPO A7 Pro Max', page: '/oppo-repair', issues: ['屏幕更换', '电池更换'] },
+  { brand: 'OPPO', model: 'Reno 17 Pro', page: '/oppo-repair', issues: ['屏幕更换', '电池更换', '摄像头维修'] },
+  { brand: 'OPPO', model: 'Reno 17', page: '/oppo-repair', issues: ['屏幕更换', '电池更换'] },
   { brand: 'OPPO', model: 'Reno 16', page: '/oppo-repair', issues: ['屏幕更换', '电池更换', '摄像头维修'] },
   { brand: 'OPPO', model: 'Reno 16 F', page: '/oppo-repair', issues: ['屏幕更换', '电池更换'] },
   { brand: 'OPPO', model: 'Find N5', page: '/oppo-repair', issues: ['内屏更换', '外屏更换', '铰链维修', '电池更换'] },
@@ -599,6 +607,7 @@ const modelDB = [
   { brand: 'Lenovo', model: '拯救者系列', page: '/lenovo-repair', issues: ['清灰换硅脂', '屏幕更换', '电池更换', '散热改造'] },
 
   // --- Dell ---
+  { brand: 'Dell', model: 'Dell 14S (2026)', page: '/dell-repair', issues: ['屏幕更换', '电池更换', '系统重装'] },
   { brand: 'Dell', model: 'XPS 13 (2026)', page: '/dell-repair', issues: ['屏幕更换', '电池更换', '键盘更换', '系统重装'] },
   { brand: 'Dell', model: 'XPS 16 (2024)', page: '/dell-repair', issues: ['屏幕更换', '电池更换', '键盘更换', '进液维修'] },
   { brand: 'Dell', model: 'XPS 14 (2024)', page: '/dell-repair', issues: ['屏幕更换', '电池更换'] },
@@ -625,6 +634,7 @@ const modelDB = [
   { brand: 'Dell', model: 'Alienware x16', page: '/dell-repair', issues: ['清灰换硅脂', '屏幕更换', '电池更换'] },
 
   // --- HP ---
+  { brand: 'HP', model: 'Googlebook 14 (2026)', page: '/hp-repair', issues: ['屏幕更换', '电池更换', '系统重装'] },
   { brand: 'HP', model: 'OmniBook Ultra 14 (2026)', page: '/hp-repair', issues: ['屏幕更换', '电池更换', '键盘更换', '系统重装'] },
   { brand: 'HP', model: 'Spectre x360 16 (2024)', page: '/hp-repair', issues: ['屏幕更换', '电池更换', '触摸屏维修'] },
   { brand: 'HP', model: 'Spectre x360 14 (2024)', page: '/hp-repair', issues: ['屏幕更换', '电池更换', '触摸屏维修'] },
@@ -649,6 +659,9 @@ const modelDB = [
   { brand: 'HP', model: '暗影精灵 2025', page: '/hp-repair', issues: ['清灰换硅脂', '屏幕更换', '电池更换', '散热改造'] },
 
   // --- ASUS ---
+  { brand: 'ASUS', model: 'ProArt P14 (2026, RTX Spark)', page: '/asus-repair', issues: ['屏幕更换', '电池更换', '清灰'] },
+  { brand: 'ASUS', model: 'Zenbook 14 (2026)', page: '/asus-repair', issues: ['屏幕更换', '电池更换', '系统重装'] },
+  { brand: 'ASUS', model: 'Vivobook S14 S5408', page: '/asus-repair', issues: ['屏幕更换', '电池更换', '系统重装'] },
   { brand: 'ASUS', model: 'Zenbook A16 (2026)', page: '/asus-repair', issues: ['屏幕更换', '电池更换', '键盘更换'] },
   { brand: 'ASUS', model: 'ROG枪神8 Plus (2025)', page: '/asus-repair', issues: ['清灰换硅脂', '屏幕更换', '电池更换', '散热改造'] },
   { brand: 'ASUS', model: 'ROG魔霸', page: '/asus-repair', issues: ['清灰换硅脂', '屏幕更换', '电池更换', '散热改造'] },
@@ -671,6 +684,7 @@ const modelDB = [
   { brand: 'ASUS', model: 'ProArt PX13', page: '/asus-repair', issues: ['屏幕更换', '电池更换', '清灰'] },
 
   // --- Acer ---
+  { brand: 'Acer', model: 'Swift Air 14 (2026)', page: '/acer-repair', issues: ['屏幕更换', '电池更换', '系统重装'] },
   { brand: 'Acer', model: 'Aspire 16 AI (2026)', page: '/acer-repair', issues: ['屏幕更换', '电池更换', '系统重装'] },
   { brand: 'Acer', model: 'Predator Helios Neo 16 (2024)', page: '/acer-repair', issues: ['清灰换硅脂', '屏幕更换', '散热改造'] },
   { brand: 'Acer', model: 'Predator Helios Neo 18 (2024)', page: '/acer-repair', issues: ['清灰换硅脂', '屏幕更换', '散热改造'] },

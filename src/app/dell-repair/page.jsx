@@ -20,6 +20,7 @@ export default function DellRepair() {
   ]
 
   const models = [
+    t('Dell 14S (2026) / 14 Plus', 'Dell 14S (2026) / 14 Plus'),
     t('XPS 13 (2026) / XPS 16 (2024) / XPS 15 / XPS 14 (2024)', 'XPS 13 (2026) / XPS 16 (2024) / XPS 15 / XPS 14 (2024)'),
     t('Inspiron 16 Plus / 16 / 15 / 14 (2025系列)', 'Inspiron 16 Plus / 16 / 15 / 14 (2025 series)'),
     t('Latitude 7650 / 7550 / 7450 / 7350 (2025)', 'Latitude 7650 / 7550 / 7450 / 7350 (2025)'),

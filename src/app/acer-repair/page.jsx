@@ -20,6 +20,7 @@ export default function AcerRepair() {
   ]
 
   const models = [
+    t('Swift Air 14 (2026, 990g)', 'Swift Air 14 (2026, 990g)'),
     t('Predator Helios Neo 16 / Helios 18 (2024)', 'Predator Helios Neo 16 / Helios 18 (2024)'),
     t('Predator Helios 16 / Helios 18', 'Predator Helios 16 / Helios 18'),
     t('Swift Go 14 / Swift Go 16 (2024-2025)', 'Swift Go 14 / Swift Go 16 (2024-2025)'),

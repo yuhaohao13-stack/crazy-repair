@@ -26,7 +26,7 @@ export default function ComputerRepair() {
     { name: 'Microsoft Surface', page: '/surface-repair', gradient: 'from-gray-600 to-gray-500', icon: '💻',
       models: 'Surface Pro/Go/Laptop/Studio', desc: t('Surface全系维修，电池屏幕通病', 'Surface repair specialist') },
     { name: 'Huawei MateBook', page: '/huawei-repair', gradient: 'from-red-600 to-red-500', icon: '💻',
-      models: 'MateBook X Pro/14/16/D系列', desc: t('华为笔记本维修升级', 'Huawei laptop repair') },
+      models: 'MateBook Fold S/X Pro/14/16/D系列', desc: t('华为笔记本维修升级', 'Huawei laptop repair') },
     { name: '荣耀 Honor', page: '/#services', gradient: 'from-teal-600 to-teal-500', icon: '💻',
       models: 'MagicBook 14/16 / X14/X16 2026全系', desc: t('荣耀笔记本维修', 'Honor laptop repair') },
     { name: '小米/RedmiBook', page: '/xiaomi-repair', gradient: 'from-orange-600 to-orange-500', icon: '💻',
