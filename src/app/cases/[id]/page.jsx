@@ -79,7 +79,9 @@ export function generateStaticParams() {
   return []
 }
 
-export const dynamic = 'force-dynamic'
+// 2026-12-09：改 ISR（300s）。原来 force-dynamic → 每个爬虫请求都跑函数（30 天 4.2 万次）。
+// 点赞数最多延迟 5 分钟刷新，可接受。
+export const revalidate = 300
 
 // ─── SEO：每篇案例自己的中英文关键词 / 描述 / alt ───
 // 品牌 中→英
