@@ -33,9 +33,9 @@ const nextConfig = {
               "default-src 'self'",
               "script-src 'self' 'unsafe-inline'",
               "style-src 'self' 'unsafe-inline'",
-              "img-src 'self' data: blob: https://fffxggvombgujzvzyooj.supabase.co https://rsndnhdimruisysacujg.supabase.co",
+              "img-src 'self' data: blob:",
               "font-src 'self' data:",
-              "connect-src 'self' blob: https://fffxggvombgujzvzyooj.supabase.co https://rsndnhdimruisysacujg.supabase.co",
+              "connect-src 'self' blob:",
               "frame-ancestors 'none'",
               "form-action 'self'",
               "media-src 'self'",
@@ -68,14 +68,6 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'picsum.photos',
-      },
-      {
-        protocol: 'https',
-        hostname: 'fffxggvombgujzvzyooj.supabase.co',
-      },
-      {
-        protocol: 'https',
-        hostname: 'rsndnhdimruisysacujg.supabase.co',
       },
     ],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
