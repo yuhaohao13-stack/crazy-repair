@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { supabase } from '@/lib/supabase-server'
 import { getUserFromRequest } from '@/lib/auth'
+import { saveLocalUpload } from '@/lib/local-upload'
 
 // 上传 base64 图片到 Supabase Storage
 async function uploadImageBase64(base64Str) {
@@ -10,14 +11,7 @@ async function uploadImageBase64(base64Str) {
     const ext = matches[1] === 'jpeg' ? 'jpg' : matches[1]
     const buffer = Buffer.from(matches[2], 'base64')
     if (buffer.length > 5 * 1024 * 1024) return null
-    const filename = `reply_${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`
-    const filepath = `messages/${filename}`
-    const { error: uploadError } = await supabase.storage
-      .from('message-images')
-      .upload(filepath, buffer, { contentType: `image/${matches[1] === 'jpg' ? 'jpeg' : matches[1]}`, upsert: false })
-    if (uploadError) { console.error('Reply image upload error:', uploadError); return null }
-    const { data: { publicUrl } } = supabase.storage.from('message-images').getPublicUrl(filepath)
-    return publicUrl
+    return await saveLocalUpload('crazy/messages', buffer, ext)
   } catch { return null }
 }
 

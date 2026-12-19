@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { supabase } from '@/lib/supabase-server'
+import { saveLocalUpload } from '@/lib/local-upload'
 
 export async function POST(req) {
   try {
@@ -32,26 +33,7 @@ export async function POST(req) {
 
       const buffer = Buffer.from(await file.arrayBuffer())
       const ext = file.name.split('.').pop() || 'jpg'
-      const filename = `review_${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`
-      const filepath = `reviews/${filename}`
-
-      const { error: uploadError } = await supabase.storage
-        .from('review-images')
-        .upload(filepath, buffer, {
-          contentType: file.type,
-          upsert: false,
-        })
-
-      if (uploadError) {
-        console.error('Upload error:', uploadError)
-        continue
-      }
-
-      const { data: { publicUrl } } = supabase.storage
-        .from('review-images')
-        .getPublicUrl(filepath)
-
-      urls.push(publicUrl)
+      urls.push(await saveLocalUpload('crazy/reviews', buffer, ext))
     }
 
     if (urls.length === 0) {

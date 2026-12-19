@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { supabase } from '@/lib/supabase-server'
 import { verifyAdminToken } from '@/lib/admin-auth'
+import { deleteLocalUploadByUrl } from '@/lib/local-upload'
 
 export async function POST(req) {
   try {
@@ -25,8 +26,12 @@ export async function POST(req) {
     // 删除存储中的图片
     if (review?.images?.length > 0) {
       for (const url of review.images) {
-        const path = url.split('/').slice(-2).join('/')
-        await supabase.storage.from('review-images').remove([path])
+        if (url.startsWith('/uploads/')) {
+          await deleteLocalUploadByUrl(url)
+        } else {
+          const path = url.split('/').slice(-2).join('/')
+          await supabase.storage.from('review-images').remove([path])
+        }
       }
     }
 

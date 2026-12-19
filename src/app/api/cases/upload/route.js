@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { supabase } from '@/lib/supabase-server'
 import { verifyAdminToken } from '@/lib/admin-auth'
+import { saveLocalUpload } from '@/lib/local-upload'
 
 const MAX_FILES = 9
 const MAX_SIZE = 5 * 1024 * 1024 // case-images 桶限制 5MB
@@ -32,19 +33,7 @@ export async function POST(req) {
       const buffer = Buffer.from(await file.arrayBuffer())
       const rawExt = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '')
       const ext = rawExt || 'jpg'
-      const path = `cases/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`
-
-      const { error: uploadError } = await supabase.storage
-        .from('case-images')
-        .upload(path, buffer, { contentType: file.type, upsert: false })
-
-      if (uploadError) {
-        console.error('Case image upload error:', uploadError)
-        return NextResponse.json({ error: `图片上传失败：${uploadError.message}` }, { status: 500 })
-      }
-
-      const { data: { publicUrl } } = supabase.storage.from('case-images').getPublicUrl(path)
-      urls.push(publicUrl)
+      urls.push(await saveLocalUpload('crazy/cases', buffer, ext))
     }
 
     return NextResponse.json({ urls })
