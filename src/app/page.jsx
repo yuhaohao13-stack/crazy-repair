@@ -104,9 +104,9 @@ export default function Home() {
       {/* 公告条 */}
       <div className="bg-amber-50 border-b border-amber-200 overflow-hidden">
         <div className="whitespace-nowrap animate-marquee text-xs sm:text-sm text-amber-800 py-1.5">
-          <span className="mx-4">⚠️ 本人目前在新加坡工作，威海暂未开设实体店，所有维修服务以线上咨询为主。点击上方「立即咨询」按钮联系。</span>
-          <span className="mx-4">⚠️ 本人目前在新加坡工作，威海暂未开设实体店，所有维修服务以线上咨询为主。点击上方「立即咨询」按钮联系。</span>
-          <span className="mx-4">⚠️ 本人目前在新加坡工作，威海暂未开设实体店，所有维修服务以线上咨询为主。点击上方「立即咨询」按钮联系。</span>
+          <span className="mx-4">{t('👋 欢迎光临 Crazy维修！有任何手机、电脑维修问题，点击上方「立即咨询」在线咨询，我们会尽快回复。', '👋 Welcome to Crazy Repair! Questions about phone or computer repair? Click "Contact Now" — we will reply as soon as we can.')}</span>
+          <span className="mx-4">{t('👋 欢迎光临 Crazy维修！有任何手机、电脑维修问题，点击上方「立即咨询」在线咨询，我们会尽快回复。', '👋 Welcome to Crazy Repair! Questions about phone or computer repair? Click "Contact Now" — we will reply as soon as we can.')}</span>
+          <span className="mx-4">{t('👋 欢迎光临 Crazy维修！有任何手机、电脑维修问题，点击上方「立即咨询」在线咨询，我们会尽快回复。', '👋 Welcome to Crazy Repair! Questions about phone or computer repair? Click "Contact Now" — we will reply as soon as we can.')}</span>
         </div>
       </div>
 
