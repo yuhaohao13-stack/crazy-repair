@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { supabase } from '@/lib/supabase-server'
 import { verifyAdminToken } from '@/lib/admin-auth'
+import { serverStorage } from '@/lib/local-storage'
 
 const BUCKET = 'case-articles'
 const INDEX_PATH = 'index.json'
@@ -15,7 +16,7 @@ export async function GET(req) {
 
     let arr = []
     try {
-      const { data } = await supabase.storage.from(BUCKET).download(INDEX_PATH)
+      const { data } = await serverStorage.from(BUCKET).download(INDEX_PATH)
       if (data) {
         const text = typeof data.text === 'function' ? await data.text() : Buffer.from(await data.arrayBuffer()).toString('utf8')
         arr = JSON.parse(text)

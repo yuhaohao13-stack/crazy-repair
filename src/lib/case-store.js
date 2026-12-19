@@ -5,6 +5,7 @@
 //   cases/<id>.json    → {id,title,tag,date,excerpt,content,images[],youtube_url,douyin_url,created_at}
 import { supabase } from './supabase-server'
 import staticIndex from '../data/case-articles-index'
+import { serverStorage } from '@/lib/local-storage'
 
 const BUCKET = 'case-articles'
 const INDEX_PATH = 'index.json'
@@ -12,7 +13,7 @@ const INDEX_PATH = 'index.json'
 // 读取 storage 里的 JSON（失败返回 null，不抛错）
 export async function readStoreJson(path) {
   try {
-    const { data, error } = await supabase.storage.from(BUCKET).download(path)
+    const { data, error } = await serverStorage.from(BUCKET).download(path)
     if (error || !data) return null
     let text
     if (typeof data.text === 'function') text = await data.text()
@@ -65,7 +66,7 @@ export async function bumpLike(id) {
     const counts = await getLikeCounts()
     const value = (parseInt(counts[id], 10) || 0) + 1
     const merged = { ...counts, [id]: value }
-    const { error } = await supabase.storage
+    const { error } = await serverStorage
       .from(BUCKET)
       .upload(LIKES_PATH, Buffer.from(JSON.stringify(merged), 'utf8'), {
         contentType: 'application/json',

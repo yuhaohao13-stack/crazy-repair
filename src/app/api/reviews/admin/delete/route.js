@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { supabase } from '@/lib/supabase-server'
 import { verifyAdminToken } from '@/lib/admin-auth'
 import { deleteLocalUploadByUrl } from '@/lib/local-upload'
+import { serverStorage } from '@/lib/local-storage'
 
 export async function POST(req) {
   try {
@@ -30,7 +31,7 @@ export async function POST(req) {
           await deleteLocalUploadByUrl(url)
         } else {
           const path = url.split('/').slice(-2).join('/')
-          await supabase.storage.from('review-images').remove([path])
+          await serverStorage.from('review-images').remove([path])
         }
       }
     }

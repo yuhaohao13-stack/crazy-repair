@@ -3,6 +3,7 @@ import { revalidatePath } from 'next/cache'
 import { supabase } from '@/lib/supabase-server'
 import { verifyAdminToken } from '@/lib/admin-auth'
 import { tagSlugMap } from '@/lib/caseTags'
+import { serverStorage } from '@/lib/local-storage'
 
 const BUCKET = 'case-articles'
 const INDEX_PATH = 'index.json'
@@ -23,7 +24,7 @@ function plainExcerpt(content, len = 160) {
 
 async function readIndex() {
   try {
-    const { data } = await supabase.storage.from(BUCKET).download(INDEX_PATH)
+    const { data } = await serverStorage.from(BUCKET).download(INDEX_PATH)
     if (!data) return []
     const text = typeof data.text === 'function' ? await data.text() : Buffer.from(await data.arrayBuffer()).toString('utf8')
     const arr = JSON.parse(text)
@@ -69,7 +70,7 @@ export async function POST(req) {
     }
 
     // 1) 保存正文
-    const up1 = await supabase.storage
+    const up1 = await serverStorage
       .from(BUCKET)
       .upload(`cases/${id}.json`, Buffer.from(JSON.stringify(record), 'utf8'), {
         contentType: 'application/json',
@@ -84,7 +85,7 @@ export async function POST(req) {
     const idx = await readIndex()
     const meta = { id, title: record.title, tag: record.tag, date, excerpt: record.excerpt }
     const nextIdx = [meta, ...idx.filter(m => m.id !== id)]
-    const up2 = await supabase.storage
+    const up2 = await serverStorage
       .from(BUCKET)
       .upload(INDEX_PATH, Buffer.from(JSON.stringify(nextIdx), 'utf8'), {
         contentType: 'application/json',
