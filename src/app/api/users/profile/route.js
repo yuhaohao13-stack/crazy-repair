@@ -1,23 +1,24 @@
 import { NextResponse } from 'next/server'
 import { supabase } from '@/lib/supabase-server'
+import { verifyUserToken } from '@/lib/auth'
+
+function authUser(request) {
+  const h = request.headers.get('authorization')
+  if (!h || !h.startsWith('Bearer ')) return null
+  return verifyUserToken(h.slice(7))
+}
 
 export async function GET(request) {
   try {
-    const authHeader = request.headers.get('authorization')
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return NextResponse.json({ error: '未登录' }, { status: 401 })
-    }
-    const token = authHeader.replace('Bearer ', '')
-    const { data: { user }, error: authError } = await supabase.auth.getUser(token)
-    if (authError || !user) {
-      return NextResponse.json({ error: '登录已过期' }, { status: 401 })
-    }
+    const u = authUser(request)
+    if (!u) return NextResponse.json({ error: '未登录' }, { status: 401 })
     const { data: profile } = await supabase
-      .from('profiles')
+      .from('users')
       .select('*')
-      .eq('id', user.id)
+      .eq('id', u.id)
       .single()
-    return NextResponse.json({ user: { ...(profile || {}), email: user.email } })
+    if (profile) delete profile.password_hash
+    return NextResponse.json({ user: profile || { id: u.id, username: u.username } })
   } catch (err) {
     return NextResponse.json({ error: err.message }, { status: 500 })
   }
@@ -25,21 +26,12 @@ export async function GET(request) {
 
 export async function PUT(request) {
   try {
-    const authHeader = request.headers.get('authorization')
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return NextResponse.json({ error: '未登录' }, { status: 401 })
-    }
-    const token = authHeader.replace('Bearer ', '')
-    const { data: { user }, error: authError } = await supabase.auth.getUser(token)
-    if (authError || !user) {
-      return NextResponse.json({ error: '登录已过期' }, { status: 401 })
-    }
+    const u = authUser(request)
+    if (!u) return NextResponse.json({ error: '未登录' }, { status: 401 })
 
     const body = await request.json()
     const { username, phone, wechat, address, birth_place, birth_date, bio, hobbies, gender } = body
-    if (!username) {
-      return NextResponse.json({ error: '昵称不能为空' }, { status: 400 })
-    }
+    if (!username) return NextResponse.json({ error: '昵称不能为空' }, { status: 400 })
 
     const updateData = { username }
     if (phone !== undefined) updateData.phone = phone
@@ -52,17 +44,14 @@ export async function PUT(request) {
     if (gender !== undefined) updateData.gender = gender
 
     const { error: updateError } = await supabase
-      .from('profiles')
+      .from('users')
       .update(updateData)
-      .eq('id', user.id)
+      .eq('id', u.id)
 
     if (updateError) {
       console.error('Profile update error:', updateError)
       return NextResponse.json({ error: '保存失败: ' + updateError.message }, { status: 500 })
     }
-
-    await supabase.auth.updateUser({ data: { username } }).catch(() => {})
-
     return NextResponse.json({ success: true })
   } catch (err) {
     console.error('Profile PUT error:', err)
