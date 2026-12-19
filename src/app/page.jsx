@@ -97,6 +97,18 @@ export default function Home() {
   ]
 
 
+  const renderNotice = () => {
+    const label = t('立即咨询', 'Contact Now')
+    const text = t('👋 欢迎光临 Crazy维修！有任何手机、电脑维修问题，点击「立即咨询」在线咨询，我们会尽快回复。', '👋 Welcome to Crazy Repair! Questions about phone or computer repair? Click "Contact Now" — we will reply as soon as we can.')
+    const i = text.indexOf(label)
+    if (i < 0) return text
+    return (<>
+      {text.slice(0, i)}
+      <button type="button" onClick={(e) => { e.preventDefault(); setShowContact(true) }} className="text-blue-600 underline hover:text-blue-700 cursor-pointer">{label}</button>
+      {text.slice(i + label.length)}
+    </>)
+  }
+
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
@@ -104,9 +116,9 @@ export default function Home() {
       {/* 公告条 */}
       <div className="bg-amber-50 border-b border-amber-200 overflow-hidden">
         <div className="whitespace-nowrap animate-marquee text-xs sm:text-sm text-amber-800 py-1.5">
-          <span className="mx-4">{t('👋 欢迎光临 Crazy维修！有任何手机、电脑维修问题，点击上方「立即咨询」在线咨询，我们会尽快回复。', '👋 Welcome to Crazy Repair! Questions about phone or computer repair? Click "Contact Now" — we will reply as soon as we can.')}</span>
-          <span className="mx-4">{t('👋 欢迎光临 Crazy维修！有任何手机、电脑维修问题，点击上方「立即咨询」在线咨询，我们会尽快回复。', '👋 Welcome to Crazy Repair! Questions about phone or computer repair? Click "Contact Now" — we will reply as soon as we can.')}</span>
-          <span className="mx-4">{t('👋 欢迎光临 Crazy维修！有任何手机、电脑维修问题，点击上方「立即咨询」在线咨询，我们会尽快回复。', '👋 Welcome to Crazy Repair! Questions about phone or computer repair? Click "Contact Now" — we will reply as soon as we can.')}</span>
+          <span className="mx-4">{renderNotice()}</span>
+          <span className="mx-4">{renderNotice()}</span>
+          <span className="mx-4">{renderNotice()}</span>
         </div>
       </div>
 
