@@ -144,6 +144,10 @@ export default function Navbar() {
               <Wrench size={10} /> {t('维修案例', 'Repair Cases')}
             </a>
 
+            <a href="/schematic" className="hover:text-blue-600 whitespace-nowrap flex items-center gap-0.5 font-medium text-blue-600">
+              {t('Crazy维修图纸', 'Schematics')}
+            </a>
+
             <Link href="/lcd"
               className="flex items-center gap-1 text-blue-600 hover:text-blue-700 whitespace-nowrap font-medium">
               <Monitor size={14} /> {t('电脑液晶通用查询', 'LCD Lookup')}
@@ -189,6 +193,9 @@ export default function Navbar() {
             </a>
             <a href="/cases" className="md:hidden text-xs text-gray-500 hover:text-blue-600 flex items-center gap-0.5" title={t('维修案例', 'Repair Cases')}>
               <Wrench size={14} /><span className="sm:hidden">{t('案例', 'Cases')}</span>
+            </a>
+            <a href="/schematic" className="md:hidden text-xs text-blue-600 hover:text-blue-700 flex items-center gap-0.5 font-medium" title={t('Crazy维修图纸', 'Schematic Library')}>
+              <Monitor size={14} /><span className="sm:hidden">{t('图纸', 'Schematics')}</span>
             </a>
 
             {/* 古道维修论坛 - 仅桌面端显示（手机端快捷栏已精简，2026-09-03 去古字） */}
