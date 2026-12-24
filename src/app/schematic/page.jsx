@@ -59,6 +59,11 @@ export default function SchematicPage() {
       <section style={{ marginTop: 26 }}>
         <h3 style={S.h3}>图纸库介绍视频</h3>
         <video controls playsInline preload="metadata" style={{ width: '100%', borderRadius: 12, border: '1px solid #e5e7eb', background: '#000' }} src="/videos/schematic-intro-cn.mp4" />
+        <p style={{ marginTop: 12, fontSize: 15 }}>
+          视频版页面：<a href="/schematic/video" style={{ color: '#0b62d6', textDecoration: 'underline' }}>中文</a>
+          {' ｜ '}
+          <a href="/schematic/video-en" style={{ color: '#0b62d6', textDecoration: 'underline' }}>English</a>
+        </p>
       </section>
 
       <section style={{ marginTop: 30 }}>
