@@ -17,6 +17,9 @@ export default function SchematicVideoEnPage() {
   return (
     <>
       <Navbar />
+      <div style={{ maxWidth: 860, margin: '0 auto', padding: '14px 16px 0' }}>
+        <a href="/schematic" style={{ color: '#0b62d6', textDecoration: 'none', fontWeight: 600 }}>← Back to Schematic Library</a>
+      </div>
       <main style={{ maxWidth: 860, margin: '0 auto', padding: '24px 16px 60px', color: '#111' }}>
         <h1 style={S.h1}>Crazy Repair Schematic Library — Video</h1>
         <p style={S.lead}>

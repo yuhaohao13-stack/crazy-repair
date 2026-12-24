@@ -17,6 +17,9 @@ export default function SchematicVideoCnPage() {
   return (
     <>
       <Navbar />
+      <div style={{ maxWidth: 860, margin: '0 auto', padding: '14px 16px 0' }}>
+        <a href="/schematic" style={{ color: '#0b62d6', textDecoration: 'none', fontWeight: 600 }}>← 返回图纸库</a>
+      </div>
       <main style={{ maxWidth: 860, margin: '0 auto', padding: '24px 16px 60px', color: '#111' }}>
         <h1 style={S.h1}>Crazy维修 图纸库 · 视频介绍</h1>
         <p style={S.lead}>
