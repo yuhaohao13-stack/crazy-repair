@@ -29,6 +29,17 @@ export default function SchematicVideoCnPage() {
             style={{ width: '100%', borderRadius: 12, border: '1px solid #e5e7eb', background: '#000' }}
             src="/videos/schematic-intro-cn-20261224.mp4" />
         </section>
+        <section style={{ marginTop: 22 }}>
+          <h3 style={S.h3}>软件截图</h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 12, marginTop: 8 }}>
+            {['01','02','03','04','05'].map(n => (
+              <a key={n} href={'/images/schematic-shots/' + n + '.jpg'} target="_blank" rel="noreferrer">
+                <img src={'/images/schematic-shots/' + n + '.jpg'} alt={'Crazy维修 图纸库 截图 ' + n} loading="lazy" style={{ width: '100%', borderRadius: 10, border: '1px solid #e5e7eb' }} />
+              </a>
+            ))}
+          </div>
+        </section>
+
 
         <section style={{ marginTop: 22 }}>
           <h3 style={S.h3}>下载 / 购买</h3>
