@@ -22,6 +22,11 @@ export default function SchematicPage() {
         手机 · 平板 · 笔记本 · 台式机主板 · 显卡：<b>原理图 PDF、点位图、高清图、维修彩图、BIOS/EC、维修案例</b>，全部加密离线阅读。
       </p>
 
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, margin: '14px 0 6px' }}>
+        <a href="/schematic/video" style={{ background: '#0b62d6', color: '#fff', padding: '10px 18px', borderRadius: 10, fontWeight: 700, textDecoration: 'none' }}>▶ 视频介绍（中文）</a>
+        <a href="/schematic/video-en" style={{ background: '#111827', color: '#fff', padding: '10px 18px', borderRadius: 10, fontWeight: 700, textDecoration: 'none' }}>▶ Video (English)</a>
+      </div>
+
       <section style={{ marginTop: 18 }}>
         <h2 style={S.h3}>品牌 · 分类</h2>
         <p style={S.p}>手机、平板、笔记本、台式机主板、显卡、游戏机、维修视频课程。</p>
@@ -58,7 +63,8 @@ export default function SchematicPage() {
 
       <section style={{ marginTop: 26 }}>
         <h3 style={S.h3}>图纸库介绍视频</h3>
-        <video controls playsInline preload="metadata" style={{ width: '100%', borderRadius: 12, border: '1px solid #e5e7eb', background: '#000' }} src="/videos/schematic-intro-cn.mp4" />
+        <video controls playsInline preload="metadata" poster="/videos/schematic-intro-cn-poster.jpg" style={{ width: '100%', borderRadius: 12, border: '1px solid #e5e7eb', background: '#000' }} src="/videos/schematic-intro-cn-20261224.mp4" />
+        <video controls playsInline preload="metadata" poster="/videos/schematic-intro-en-poster.jpg" style={{ width: '100%', borderRadius: 12, border: '1px solid #e5e7eb', background: '#000', marginTop: 12 }} src="/videos/schematic-intro-en-20261224.mp4" />
         <p style={{ marginTop: 12, fontSize: 15 }}>
           视频版页面：<a href="/schematic/video" style={{ color: '#0b62d6', textDecoration: 'underline' }}>中文</a>
           {' ｜ '}

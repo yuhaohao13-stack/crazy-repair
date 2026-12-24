@@ -140,8 +140,12 @@ export default function CaseBrowser({ cases = [], initialLikes = {} }) {
               <div key={c.id} className="bg-gray-50 hover:bg-blue-50/60 rounded-xl border border-gray-100 hover:border-blue-200 transition-colors px-4 py-3">
                 <a href={`/cases/${c.id}`} className="block group">
                   <div className="flex items-start gap-2">
-                    <span className="text-blue-600 mt-0.5 shrink-0">🔧</span>
-                    <div>
+                    {c.images && c.images.length > 0 ? (
+                      <img src={c.images[0]} alt={c.title} loading="lazy" className="w-20 h-14 object-cover rounded-lg border border-gray-200 shrink-0" />
+                    ) : (
+                      <span className="text-blue-600 mt-0.5 shrink-0">🔧</span>
+                    )}
+                    <div className="min-w-0">
                       <div className="font-semibold text-gray-800 text-sm leading-snug group-hover:text-blue-700">{c.title}</div>
                       <div className="text-xs text-gray-400 mt-1 line-clamp-2">{c.excerpt}</div>
                     </div>
