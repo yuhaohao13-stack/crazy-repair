@@ -195,19 +195,19 @@ export default async function CaseDetailPage({ params }) {
               <ShareButton title={article.title} />
             </div>
           )}
-          <div className="prose prose-gray max-w-none">
-            {renderContent(article.content)}
-          </div>
           {article.images && article.images.length > 0 && (
-            <div className="mt-6 grid gap-4">
+            <div className="mt-2 mb-6 grid gap-4">
               {article.images.map((img, i) => (
                 <figure key={i}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={img} alt={`${article.tag} ${article.title.slice(0, 40)} - 维修过程图 ${i + 1}`} loading="lazy" className="rounded-xl border border-gray-100 w-full" />
+                  <img src={img} alt={`${article.tag} ${article.title.slice(0, 40)} - 维修过程图 ${i + 1}`} className="rounded-xl border border-gray-100 w-full" />
                 </figure>
               ))}
             </div>
           )}
+          <div className="prose prose-gray max-w-none">
+            {renderContent(article.content)}
+          </div>
 
           {(article.youtube_url || article.douyin_url) && (
             <div className="mt-8 flex flex-wrap gap-3">
