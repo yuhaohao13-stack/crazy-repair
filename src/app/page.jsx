@@ -149,11 +149,6 @@ export default function Home() {
                     顺风顺水 · 天天开心<br />
                     🎉
                   </div>
-                  <div className="mt-0.5 flex justify-center gap-1">
-                    <span className="text-[9px]">🎨</span>
-                    <span className="text-[9px]">💪</span>
-                    <span className="text-[9px]">💰</span>
-                  </div>
                   <div className="mt-1 flex justify-center">
                     <ShareButton title="Crazy维修｜威海手机电脑维修（2007年至今）" label="分享本站" className="!text-[10px] !px-2 !py-0.5" />
                   </div>
@@ -229,11 +224,6 @@ export default function Home() {
                           身体健康 · 日日暴富<br />
                           顺风顺水 · 天天开心<br />
                           🎉
-                        </div>
-                        <div className="mt-1 flex justify-center gap-1.5">
-                          <span className="text-[10px]">🎨</span>
-                          <span className="text-[10px]">💪</span>
-                          <span className="text-[10px]">💰</span>
                         </div>
                         <div className="mt-1.5 flex justify-center">
                           <ShareButton title="Crazy维修｜威海手机电脑维修（2007年至今）" label="分享本站" />
