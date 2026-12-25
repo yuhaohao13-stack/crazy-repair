@@ -50,7 +50,7 @@ export default function SharePost({ title = '', text = '', en = false }) {
       <p style={{ fontSize: 13, color: '#555', lineHeight: 1.7, margin: '0 0 8px' }}>{text}</p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
         <button type="button" onClick={onShare} style={btn}>
-          🔗 {state === '已复制' || state === 'Link copied' ? state : (en ? 'Share this page' : '分享此页')}
+          🔗 {state === '已复制' || state === 'Link copied' ? state : (en ? 'Share this site' : '分享本站')}
         </button>
         <button type="button" onClick={onCopyText} style={{ ...btn, background: '#fff', color: '#374151', borderColor: '#e5e7eb' }}>
           📋 {state === '文案已复制' || state === 'Text copied' ? state : (en ? 'Copy share text' : '复制分享文案')}
