@@ -154,6 +154,9 @@ export default function Home() {
                     <span className="text-[9px]">💪</span>
                     <span className="text-[9px]">💰</span>
                   </div>
+                  <div className="mt-1 flex justify-center">
+                    <ShareButton title="Crazy维修｜威海手机电脑维修（2007年至今）" label="分享本站" className="!text-[10px] !px-2 !py-0.5" />
+                  </div>
                 </div>
               </div>
             </div>
