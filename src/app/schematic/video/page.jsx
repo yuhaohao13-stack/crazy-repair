@@ -1,9 +1,20 @@
 export const metadata = {
   title: 'Crazy维修 图纸库 · 视频介绍（中文）',
   description: '138GB 离线维修图纸库，126 个加密图纸包：点位图、原理图 PDF、高清图、维修彩图、BIOS/EC。一机一码，终身使用 + 终身免费更新。',
+  openGraph: {
+    title: 'Crazy维修 图纸库 — 视频介绍（138GB / 126 个加密图纸包）',
+    description: '138GB 离线维修图纸库，126 个加密图纸包：点位图、原理图 PDF、高清图、维修彩图、BIOS/EC。一机一码，终身使用 + 终身免费更新。',
+    url: 'https://www.crazy-repair.com/schematic/video',
+    siteName: 'Crazy维修',
+    type: 'website',
+    locale: 'zh_CN',
+    images: [{ url: 'https://www.crazy-repair.com/videos/schematic-intro-cn-poster.jpg' }],
+  },
+  twitter: { card: 'summary_large_image', title: 'Crazy维修 图纸库 — 视频介绍', description: '138GB 离线维修图纸库 · 126 个加密图纸包', images: ['https://www.crazy-repair.com/videos/schematic-intro-cn-poster.jpg'] },
 }
 
 import Navbar from '@/components/Navbar'
+import SharePost from '@/components/SharePost'
 
 const S = {
   h1: { fontSize: 26, fontWeight: 800, marginBottom: 8 },
@@ -22,6 +33,10 @@ export default function SchematicVideoCnPage() {
       </div>
       <main style={{ maxWidth: 860, margin: '0 auto', padding: '24px 16px 60px', color: '#111' }}>
         <h1 style={S.h1}>Crazy维修 图纸库 · 视频介绍</h1>
+        <SharePost
+          title="Crazy维修 图纸库 · 视频介绍（138GB / 126 个加密图纸包）"
+          text="138GB 离线维修图纸库，126 个加密图纸包：点位图、原理图 PDF、高清图、维修彩图、BIOS/EC 全都有。一机一码，终身使用 + 终身免费更新。"
+        />
         <p style={S.lead}>
           138GB 离线维修图纸库，126 个加密图纸包：手机、平板、笔记本、台式机主板、显卡。
           点位图、原理图 PDF、高清图、维修彩图、BIOS/EC 全都有，不联网打开就查。

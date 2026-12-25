@@ -1,9 +1,20 @@
 export const metadata = {
   title: 'Crazy Repair Schematic Library — Video (English)',
   description: '138GB offline repair schematic library, 126 encrypted packs: boardview files, schematic PDFs, HD images, repair photos, BIOS/EC. One machine, one code, lifetime use and free lifetime updates.',
+  openGraph: {
+    title: 'Crazy Repair Schematic Library — Video (138GB, 126 encrypted packs)',
+    description: '138GB offline repair schematic library, 126 encrypted packs: boardview, schematic PDFs, HD images, repair photos, BIOS/EC. One machine, one code, lifetime use and free lifetime updates.',
+    url: 'https://www.crazy-repair.com/schematic/video-en',
+    siteName: 'Crazy Repair',
+    type: 'website',
+    locale: 'en_US',
+    images: [{ url: 'https://www.crazy-repair.com/videos/schematic-intro-en-poster.jpg' }],
+  },
+  twitter: { card: 'summary_large_image', title: 'Crazy Repair Schematic Library — Video', description: '138GB offline repair schematic library · 126 encrypted packs', images: ['https://www.crazy-repair.com/videos/schematic-intro-en-poster.jpg'] },
 }
 
 import Navbar from '@/components/Navbar'
+import SharePost from '@/components/SharePost'
 
 const S = {
   h1: { fontSize: 26, fontWeight: 800, marginBottom: 8 },
@@ -22,6 +33,11 @@ export default function SchematicVideoEnPage() {
       </div>
       <main style={{ maxWidth: 860, margin: '0 auto', padding: '24px 16px 60px', color: '#111' }}>
         <h1 style={S.h1}>Crazy Repair Schematic Library — Video</h1>
+        <SharePost
+          en
+          title="Crazy Repair Schematic Library — Video (138GB, 126 encrypted packs)"
+          text="138GB offline repair schematic library, 126 encrypted packs: boardview, schematic PDFs, HD images, repair photos, BIOS/EC. One machine, one code, lifetime use + free lifetime updates."
+        />
         <p style={S.lead}>
           138GB offline repair schematic library, 126 encrypted packs: phones, tablets, laptops,
           desktop motherboards and graphics cards. Boardview files, schematic PDFs, HD images,
