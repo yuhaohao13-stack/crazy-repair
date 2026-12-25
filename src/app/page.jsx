@@ -7,6 +7,7 @@ function SearchCheck(props) {
 }
 
 import Navbar from '../components/Navbar'
+import ShareButton from '../components/ShareButton'
 // Search moved to Navbar
 
 import { useSite } from '../lib/SiteContext'
@@ -230,6 +231,9 @@ export default function Home() {
                           <span className="text-[10px]">🎨</span>
                           <span className="text-[10px]">💪</span>
                           <span className="text-[10px]">💰</span>
+                        </div>
+                        <div className="mt-1.5 flex justify-center">
+                          <ShareButton title="Crazy维修｜威海手机电脑维修（2007年至今）" label="分享本站" />
                         </div>
                       </div>
                     </div>
