@@ -6,7 +6,7 @@ import CaseBrowser from '../../components/CaseBrowser'
 import CaseAdminPanel from '../../components/CaseAdminPanel'
 import { getSiteLang } from '../../lib/site-lang'
 
-export const revalidate = 300
+export const dynamic = 'force-dynamic'
 
 const slugForTag = (tag) => tagSlugMap[tag] || tag
 
