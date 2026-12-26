@@ -194,13 +194,13 @@ export default async function CaseDetailPage({ params }) {
       <Breadcrumb items={[{ label: '维修案例库', labelEn: 'Repair Cases', href: '/cases' }, { label: article.title.slice(0, 20), labelEn: 'Case Detail' }]} />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
         <nav className="text-sm text-gray-400 mb-4">
-          <a href="/cases" className="hover:text-blue-600">← 返回维修案例库</a>
+          <a href="/cases" className="hover:text-blue-600">{lang === 'en' ? '← Back to Repair Cases' : '← 返回维修案例库'}</a>
         </nav>
         <article>
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">{article.title}</h1>
           {article.date && (
             <div className="text-sm text-gray-400 mb-6 flex items-center gap-4">
-              <span>📅 {article.date} · Crazy维修真实案例</span>
+              <span>📅 {article.date} · {lang === 'en' ? 'Crazy Repair real case' : 'Crazy维修真实案例'}</span>
               <ShareButton title={article.title} />
             </div>
           )}
@@ -240,8 +240,8 @@ export default async function CaseDetailPage({ params }) {
           <ShareButton title={article.title} />
         </div>
         <div className="mt-8 bg-blue-50 rounded-2xl p-6 text-center">
-          <p className="font-semibold text-gray-800 mb-2">你的设备也有类似问题？</p>
-          <p className="text-sm text-gray-500 mb-4">免费检测，先报价后维修，修好才收费。30天质保。</p>
+          <p className="font-semibold text-gray-800 mb-2">{lang === 'en' ? 'Have a similar problem with your device?' : '你的设备也有类似问题？'}</p>
+          <p className="text-sm text-gray-500 mb-4">{lang === 'en' ? 'Free diagnosis, quote before repair, pay only when it works. 30-day warranty.' : '免费检测，先报价后维修，修好才收费。30天质保。'}</p>
           <a href="/#contact" className="inline-block bg-blue-600 text-white font-semibold px-6 py-2.5 rounded-xl hover:bg-blue-700">📱 立即咨询</a>
         </div>
       </div>
