@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  serverExternalPackages: ['geoip-lite'],
   // ═══════════════════════════════════════════════
   // 安全响应头
   // ═══════════════════════════════════════════════

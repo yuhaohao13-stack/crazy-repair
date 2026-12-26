@@ -128,9 +128,9 @@ export default function Home() {
         {/* 手机端右上角站长风采 — 虚影气泡 */}
         <div className="sm:hidden absolute top-14 right-2 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 overflow-hidden" style={{ maxWidth: '260px' }}>
           <div className="flex flex-col">
-            <span className="text-[9px] text-white/70 tracking-wider px-2 pt-1 pb-0.5 leading-tight">🧑 站长浩哥风采</span>
+            <span className="text-[9px] text-white/70 tracking-wider px-2 pt-1 pb-0.5 leading-tight">{t('🧑 站长浩哥风采', '🧑 Meet The Owner')}</span>
             <div className="flex">
-              <img src="/images/hao-tiananmen.jpg?v=2" alt="站长浩哥风采" className="object-cover" style={{ height:'90px', width:'auto' }} />
+              <img src="/images/hao-tiananmen.jpg?v=2" alt={t('站长浩哥风采', 'Crazy Repair founder')} className="object-cover" style={{ height:'90px', width:'auto' }} />
               <div className="flex-1 flex items-center justify-center p-1.5 relative overflow-hidden">
                 {/* 虚影背景 */}
                 <img
@@ -144,12 +144,10 @@ export default function Home() {
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-amber-50/20 to-amber-100/10" />
                 <div className="relative bg-white/85 backdrop-blur-md rounded-xl px-2 py-1.5 text-center shadow-sm z-10">
                   <div className="text-[10px] font-medium text-[#333] leading-tight">
-                    祝站长浩哥<br />
-                    身体健康 · 日日暴富<br />
-                    顺风顺水 · 天天开心
+                    {lang === 'en' ? <>Best wishes from<br />the owner of Crazy Repair<br />Stay healthy & happy</> : <>祝站长浩哥<br />身体健康 · 日日暴富<br />顺风顺水 · 天天开心</>}
                   </div>
                   <div className="mt-1 flex justify-center">
-                    <ShareButton title="Crazy维修｜威海手机电脑维修（2007年至今）" label="分享本站" className="!text-[10px] !px-2 !py-0.5" />
+                    <ShareButton title={t('Crazy维修｜威海手机电脑维修（2007年至今）', 'Crazy Repair | Weihai Phone & Computer Repair (since 2007)')} label={t('分享本站', 'Share this site')} className="!text-[10px] !px-2 !py-0.5" />
                   </div>
                 </div>
               </div>
@@ -198,12 +196,12 @@ export default function Home() {
                 </div>
                 <div className="flex-1 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 overflow-hidden" style={{ width: '280px' }}>
                   <div className="py-1.5 text-[10px] font-medium text-white/80 tracking-wider border-b border-white/10">
-                    🧑 站长浩哥风采
+                    {t('🧑 站长浩哥风采', '🧑 Meet The Owner')}
                   </div>
                   <div className="flex">
                     <img
                       src="/images/hao-tiananmen.jpg?v=2"
-                      alt="站长浩哥风采"
+                      alt={t('站长浩哥风采', 'Crazy Repair founder')}
                       style={{ height:'140px', width:'auto' }}
                     />
                     <div className="flex-1 flex items-center justify-center p-2 relative overflow-hidden">
@@ -219,12 +217,10 @@ export default function Home() {
                       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-amber-50/20 to-amber-100/10" />
                       <div className="relative bg-white/85 backdrop-blur-md rounded-xl px-3 py-2.5 text-center shadow-sm z-10">
                         <div className="text-[11px] font-medium text-[#333] leading-relaxed">
-                          祝站长浩哥<br />
-                          身体健康 · 日日暴富<br />
-                          顺风顺水 · 天天开心
+                          {lang === 'en' ? <>Best wishes from<br />the owner of Crazy Repair<br />Stay healthy &amp; happy</> : <>祝站长浩哥<br />身体健康 · 日日暴富<br />顺风顺水 · 天天开心</>}
                         </div>
                         <div className="mt-1.5 flex justify-center">
-                          <ShareButton title="Crazy维修｜威海手机电脑维修（2007年至今）" label="分享本站" />
+                          <ShareButton title={t('Crazy维修｜威海手机电脑维修（2007年至今）', 'Crazy Repair | Weihai Phone & Computer Repair (since 2007)')} label={t('分享本站', 'Share this site')} />
                         </div>
                       </div>
                     </div>
@@ -271,7 +267,7 @@ export default function Home() {
               ].map((b, i) => (
                 <a key={i} href={b.l} className="text-center px-3 py-2 rounded-xl bg-white border border-gray-100 shadow-sm hover:shadow-md hover:border-blue-200 hover:-translate-y-0.5 transition-all">
                   <div className="text-sm sm:text-base font-bold text-gray-800">{b.n}</div>
-                  <div className="text-xs text-gray-400 mt-0.5">{b.cn}</div>
+                  <div className="text-xs text-gray-400 mt-0.5">{lang === 'en' ? b.n : b.cn}</div>
                 </a>
               ))}
             </div>
@@ -295,7 +291,7 @@ export default function Home() {
               ].map((b, i) => (
                 <a key={i} href={b.l} className="text-center px-3 py-2 rounded-xl bg-white border border-gray-100 shadow-sm hover:shadow-md hover:border-blue-200 hover:-translate-y-0.5 transition-all">
                   <div className="text-sm sm:text-base font-bold text-gray-800">{b.n}</div>
-                  <div className="text-xs text-gray-400 mt-0.5">{b.cn}</div>
+                  <div className="text-xs text-gray-400 mt-0.5">{lang === 'en' ? b.n : b.cn}</div>
                 </a>
               ))}
             </div>
@@ -318,7 +314,7 @@ export default function Home() {
               ].map((b, i) => (
                 <a key={i} href={b.l} className="text-center px-3 py-2 rounded-xl bg-white border border-gray-100 shadow-sm hover:shadow-md hover:border-blue-200 hover:-translate-y-0.5 transition-all">
                   <div className="text-sm sm:text-base font-bold text-gray-800">{b.n}</div>
-                  <div className="text-xs text-gray-400 mt-0.5">{b.cn}</div>
+                  <div className="text-xs text-gray-400 mt-0.5">{lang === 'en' ? b.n : b.cn}</div>
                 </a>
               ))}
             </div>

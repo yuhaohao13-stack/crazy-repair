@@ -3,9 +3,9 @@ import { createContext, useContext, useState } from 'react'
 
 const SiteContext = createContext(null)
 
-export function SiteProvider({ children }) {
+export function SiteProvider({ children, initialLang = 'zh' }) {
   const [showContact, setShowContact] = useState(false)
-  const [lang, setLang] = useState('zh')
+  const [lang, setLang] = useState(initialLang === 'en' ? 'en' : 'zh')
 
   return (
     <SiteContext.Provider value={{ showContact, setShowContact, lang, setLang }}>

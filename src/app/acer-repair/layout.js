@@ -1,21 +1,11 @@
 import brands from '../../lib/brand-page-meta'
+import { brandMetadata } from '../../lib/site-lang'
 
-const meta = brands['acer-repair']
+const slug = 'acer-repair'
+const meta = brands[slug]
 
-export const metadata = {
-  title: meta.title,
-  description: meta.description,
-  keywords: meta.keywords,
-  alternates: {
-    canonical: 'https://www.crazy-repair.com/acer-repair',
-  },
-  openGraph: {
-    title: meta.title,
-    description: meta.description,
-    url: 'https://www.crazy-repair.com/acer-repair',
-    siteName: 'Crazy维修',
-    type: 'website',
-  },
+export async function generateMetadata() {
+  return brandMetadata(slug, meta)
 }
 
 export default function BrandLayout({children}) {

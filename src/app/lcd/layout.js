@@ -1,4 +1,6 @@
-export const metadata = {
+import { brandMetadata } from '../../lib/site-lang'
+
+const zhMeta = {
   title: '电脑液晶通用查询 - 液晶屏通用型号对照 | Crazy Repair 新加坡',
   description: '输入液晶编号（如 NV156FHM-N4V、LP140WH2）或笔记本电脑型号，查询同规格可通用液晶屏型号与对应电脑品牌机型。新加坡手机电脑维修 · Crazy Repair。',
   keywords: [
@@ -16,6 +18,10 @@ export const metadata = {
   },
 }
 
-export default function LcdLayout({ children }) {
+export async function generateMetadata() {
+  return brandMetadata('lcd', zhMeta)
+}
+
+export default function Layout({ children }) {
   return children
 }

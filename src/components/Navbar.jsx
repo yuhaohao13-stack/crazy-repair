@@ -1,12 +1,24 @@
 'use client'
 import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { Search as SearchIcon, X, User, LogOut, MessageSquare, Star, ChevronDown, Wrench, Monitor } from 'lucide-react'
 import modelDB from '../data/modelDB'
 import { useSite } from '../lib/SiteContext'
 
 export default function Navbar() {
   const { lang, setLang, setShowContact } = useSite()
+  const router = useRouter()
+  // 手动切换语言：写 cookie 覆盖 IP 自动判断，并跳到对应前缀 URL
+  const toggleLang = () => {
+    const next = lang === 'zh' ? 'en' : 'zh'
+    document.cookie = 'site_lang=' + next + '; path=/; max-age=31536000; SameSite=Lax'
+    setLang(next)
+    const p = window.location.pathname
+    const base = p === '/en' ? '/' : (p.startsWith('/en/') ? p.slice(3) : p)
+    const target = next === 'en' ? (base === '/' ? '/en' : '/en' + base) : base
+    router.push(target + window.location.search)
+  }
   const [query, setQuery] = useState('')
   const [showResults, setShowResults] = useState(false)
   const [showSearch, setShowSearch] = useState(false)
@@ -228,7 +240,7 @@ export default function Navbar() {
             </Link>
 
             {/* 语言切换 */}
-            <button onClick={() => setLang(lang === 'zh' ? 'en' : 'zh')}
+            <button onClick={toggleLang}
               className="text-xs px-2 py-1 rounded border border-gray-300 text-gray-500 hover:text-gray-800"
             >{lang === 'zh' ? 'EN' : '中文'}</button>
 

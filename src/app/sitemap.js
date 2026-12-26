@@ -58,11 +58,25 @@ function safeDate(d) {
 export default function sitemap() {
   const now = new Date()
 
+  const zhUrl = (p) => p === '' ? BASE : `${BASE}${p}`
+  const enUrl = (p) => `${BASE}/en${p}`
+
+  // 中文静态页 + hreflang 交替链接
   const staticEntries = STATIC_PATHS.map((p) => ({
-    url: `${BASE}${p}`,
+    url: zhUrl(p),
     lastModified: now,
     changeFrequency: p === '' || p === '/cases' ? 'daily' : 'weekly',
     priority: p === '' ? 1.0 : p === '/cases' ? 0.9 : 0.7,
+    alternates: { languages: { 'zh-CN': zhUrl(p), en: enUrl(p), 'x-default': zhUrl(p) } },
+  }))
+
+  // 英文静态页（/en 前缀，SSR 英文内容）
+  const enEntries = STATIC_PATHS.map((p) => ({
+    url: enUrl(p),
+    lastModified: now,
+    changeFrequency: p === '' || p === '/cases' ? 'daily' : 'weekly',
+    priority: p === '' ? 0.9 : p === '/cases' ? 0.8 : 0.6,
+    alternates: { languages: { 'zh-CN': zhUrl(p), en: enUrl(p), 'x-default': zhUrl(p) } },
   }))
 
   // 2026-11-09 SEO 调整：只提交近 36 个月的案例（约 487 条），其余靠内链被发现。
@@ -88,5 +102,5 @@ export default function sitemap() {
     priority: 0.6,
   }))
 
-  return [...staticEntries, ...caseEntries, ...tagEntries]
+  return [...staticEntries, ...enEntries, ...caseEntries, ...tagEntries]
 }

@@ -1,39 +1,102 @@
 import './globals.css'
 import { SiteProvider } from '../lib/SiteContext'
 import LayoutBottom from '../components/LayoutBottom'
+import { headers, cookies } from 'next/headers'
+import { redirect } from 'next/navigation'
+import geoip from 'geoip-lite'
+import { getSiteLang, alternateUrls, ROOT_META } from '../lib/site-lang'
 
-export const metadata = {
-  title: {
-    default: 'Crazy维修 | 威海手机电脑维修 - 2007年至今',
-    template: '%s — Crazy维修官网',
-  },
-  description: '威海手机维修、电脑维修、换屏、换电池、主板维修、数据恢复。Crazy维修2007年至今奋斗在维修一线，免费检测先报价，价格透明不套路，30天质保。环翠区西门31号。威海手机维修哪家好？电脑维修上门服务。',
-  keywords: '威海手机维修,威海电脑维修,威海平板维修,Crazy维修,威海手机换屏,威海电脑维修店,威海数码维修,环翠区维修,威海维修店,威海笔记本维修,威海数据恢复,换屏维修,换电池,主板维修,苹果维修,三星维修,华为维修,iPhone维修,电脑清灰,重装系统,Crazy Repair,Weihai repair,手机维修,电脑维修,威海修手机哪里好,威海换屏多少钱,威海手机维修店推荐,威海电脑维修价格,环翠区手机维修,威海苹果维修,威海三星维修,威海华为维修,威海笔记本清灰,威海数据恢复价格,手机维修上门服务,Weihai phone repair,Weihai computer repair,威海本地维修',
-  robots: { index: true, follow: true },
-  alternates: {
-    canonical: 'https://www.crazy-repair.com',
-  },
-  openGraph: {
-    title: 'Crazy维修 | 威海手机电脑维修 - 2007年至今 | 免费检测',
-    description: '威海手机维修、电脑维修、换屏、换电池、主板维修、数据恢复。2007年至今奋斗在维修一线，免费检测，30天质保。Crazy Repair Official - Weihai pro repair since 2007.',
-    url: 'https://www.crazy-repair.com',
-    siteName: 'Crazy维修',
-    type: 'website',
-    locale: 'zh_CN',
-    images: [
-      { url: 'https://www.crazy-repair.com/favicon.svg', width: 512, height: 512, alt: 'Crazy维修' },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Crazy维修 | 威海手机电脑维修 - 2007年至今',
-    description: '威海手机维修、电脑维修、换屏、电池、主板维修。2007年至今奋斗在维修一线，免费检测，30天质保。',
-    images: ['https://www.crazy-repair.com/favicon.svg'],
-  },
+// IP → 国家（x-forwarded-for 首段；内网/查不到 → 中文）
+function countryFromIp(ip) {
+  const clean = (ip || '').trim().replace(/^::ffff:/, '')
+  if (!clean || clean === '::1' || clean.startsWith('127.') || clean.startsWith('10.') || clean.startsWith('192.168.') || clean.startsWith('172.16.')) return null
+  try {
+    const hit = geoip.lookup(clean)
+    return hit && hit.country ? hit.country : null
+  } catch { return null }
 }
 
-export default function RootLayout({ children }) {
-  const jsonLd = {
+// 语言路由：cookie 手动选择 > IP 国家（非 CN → en）> 默认 zh
+export async function resolveLangAndRedirect() {
+  const h = await headers()
+  const enPath = h.get('x-site-en') === '1'
+  const path = h.get('x-site-path') || '/'
+  const search = h.get('x-site-search') || ''
+  const ck = (await cookies()).get('site_lang')?.value
+  const country = countryFromIp((h.get('x-forwarded-for') || '').split(',')[0] || h.get('x-real-ip') || '')
+  const geoEn = !!country && country !== 'CN'
+  const want = ck === 'en' ? 'en' : ck === 'zh' ? 'zh' : (geoEn ? 'en' : 'zh')
+  if (!enPath && want === 'en') {
+    redirect('/en' + (path === '/' ? '' : path) + search)
+  }
+  if (enPath && want === 'zh') {
+    redirect((path === '/' ? '/' : path) + search)
+  }
+  return { lang: enPath ? 'en' : 'zh', path }
+}
+
+export async function generateMetadata() {
+  const { lang, path } = await getSiteLang()
+  const m = ROOT_META[lang]
+  const urls = alternateUrls(path)
+  return {
+    title: { default: m.title, template: m.template },
+    description: m.description,
+    keywords: m.keywords,
+    robots: { index: true, follow: true },
+    alternates: { canonical: lang === 'en' ? urls.en : urls.zh, languages: urls.languages },
+    openGraph: {
+      title: m.ogTitle,
+      description: m.ogDesc,
+      url: lang === 'en' ? urls.en : urls.zh,
+      siteName: m.siteName,
+      type: 'website',
+      locale: m.locale,
+      images: [
+        { url: 'https://www.crazy-repair.com/favicon.svg', width: 512, height: 512, alt: m.siteName },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: m.ogTitle,
+      description: m.ogDesc,
+      images: ['https://www.crazy-repair.com/favicon.svg'],
+    },
+  }
+}
+
+export default async function RootLayout({ children }) {
+  const { lang } = await resolveLangAndRedirect()
+  const en = lang === 'en'
+  const jsonLd = en ? {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: 'Crazy Repair',
+    alternateName: 'Crazy Repair Weihai',
+    description: 'Phone, tablet and computer repair in Weihai, China since 2007. Free diagnosis, transparent pricing, 30-day warranty. iPhone, Samsung, Huawei, Xiaomi, OPPO, vivo, OnePlus, Lenovo, Dell, HP, ASUS and MacBook repair.',
+    foundingDate: '2007',
+    foundingLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: 'Weihai', addressRegion: 'Shandong', addressCountry: 'CN' } },
+    address: { '@type': 'PostalAddress', streetAddress: 'No. 31 Ximen, Huancui District', addressLocality: 'Weihai', addressRegion: 'Shandong', addressCountry: 'CN' },
+    email: 'yuhaohao13@gmail.com',
+    openingHours: 'Mo-Su 08:00-19:00',
+    url: 'https://www.crazy-repair.com/en',
+    image: 'https://www.crazy-repair.com/favicon.svg',
+    priceRange: '¥¥',
+    areaServed: [{ '@type': 'City', name: 'Weihai' }, { '@type': 'AdministrativeArea', name: 'Huancui District' }],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Phone & Computer Repair Services',
+      itemListElement: [
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Phone Screen Replacement' } },
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Phone Battery Replacement' } },
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Computer Motherboard Repair' } },
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Data Recovery' } },
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Water Damage Repair' } },
+      ],
+    },
+    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', bestRating: '5', ratingCount: '500+' },
+    sameAs: ['https://www.gudaoforum.com'],
+  } : {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     name: 'Crazy维修',
@@ -64,18 +127,18 @@ export default function RootLayout({ children }) {
   }
 
   return (
-    <html lang="zh-CN">
+    <html lang={en ? 'en' : 'zh-CN'}>
       <head>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="apple-touch-icon" href="/favicon.svg" />
         <link rel="manifest" href="/manifest.json" />
-        <meta name="apple-mobile-web-app-title" content="Crazy维修" />
+        <meta name="apple-mobile-web-app-title" content={en ? 'Crazy Repair' : 'Crazy维修'} />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="theme-color" content="#2563eb" />
         <meta name="baidu-site-verification" content="codeva-lWVEr795Rr" />
         <meta name="google-site-verification" content="googlef817775b448da06d" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        {/* 百度搜索自动推送 */}
+        {!en && (
         <script dangerouslySetInnerHTML={{ __html: `
 (function(){
     var bp = document.createElement('script');
@@ -90,19 +153,10 @@ export default function RootLayout({ children }) {
     s.parentNode.insertBefore(bp, s);
 })();
         `}} />
-        {/* 头条搜索自动推送 */}
-        <script dangerouslySetInnerHTML={{ __html: `
-(function(){
-var el = document.createElement("script");
-el.src = "https://lf1-cdn-tos.bytegoofy.com/goofy/ttzz/push.js?bd3020e0e17d6dc37071942fb2c9b17cddf52c09f976b092fa68baaa03c160ac45f9b46c8c41e6235de98982cdddb9785e566c8c06b0b36aec55fccc04fff972a6c09517809143b97aad1198018b8352";
-el.id = "ttzz";
-var s = document.getElementsByTagName("script")[0];
-s.parentNode.insertBefore(el, s);
-})(window)
-        `}} />
+        )}
       </head>
       <body>
-        <SiteProvider>
+        <SiteProvider initialLang={lang}>
           {children}
           <LayoutBottom />
         </SiteProvider>
