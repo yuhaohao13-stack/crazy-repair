@@ -1,5 +1,6 @@
 import './globals.css'
 import { SiteProvider } from '../lib/SiteContext'
+import LangLinkFix from '../components/LangLinkFix'
 import LayoutBottom from '../components/LayoutBottom'
 import { headers, cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
@@ -157,6 +158,7 @@ export default async function RootLayout({ children }) {
       </head>
       <body>
         <SiteProvider initialLang={lang}>
+          <LangLinkFix />
           {children}
           <LayoutBottom />
         </SiteProvider>
