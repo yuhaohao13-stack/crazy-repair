@@ -9,11 +9,11 @@ export default function NintendoRepair() {
   const t = (zh, en) => lang === 'zh' ? zh : en
 
   const services = [
-    {id:'console-joystick-drift', icon:'🎮', title:'手柄漂移维修', titleEn:'Joystick Drift', desc:'Switch Joy-Con左右手柄漂移、不回中。霍尔效应摇杆改装升级，永不漂移。', descEn:'Switch Joy-Con drift, not centering. Hall effect joystick mod — never drift again.'},
-    {id:'console-screen', icon:'📱', title:'屏幕更换', titleEn:'Screen Replacement', desc:'Switch OLED/Switch/Lite屏幕碎裂漏液。OLED/LCD屏幕更换，含触摸校准。', descEn:'Switch OLED/Switch/Lite cracked screen. OLED/LCD replacement with touch calibration.'},
-    {id:'console-battery', icon:'🔋', title:'电池更换', titleEn:'Battery Service', desc:'Switch主机/手柄电池不耐用、鼓包、充不进电。原装规格电池。', descEn:'Switch console/controller battery drain, swelling. OEM spec battery.'},
-    {id:'console-cleaning', icon:'🧹', title:'清灰散热', titleEn:'Cleaning & Cooling', desc:'Switch发热严重、风扇异响。深度拆机清灰+换导热硅脂。', descEn:'Switch overheating, fan noise. Deep clean + thermal paste.'},
-    {id:'console-mods', icon:'⚡', title:'破解改装', titleEn:'Console Mods', desc:'Switch OLED/Switch芯片破解系统安装、外壳DIY改色。', descEn:'Switch OLED/Switch mod chip install, DIY shell color change.'},
+    {id:'console-joystick-drift', icon:'🎮', title:'手柄漂移维修', titleEn:'Joystick Drift', desc:'Switch Joy-Con左右手柄漂移、不回中。霍尔效应摇杆改装升级，永不漂移。',descEn:"Switch Joy-Con left/right controller drift, not centering. Hall-effect joystick mod upgrade, drift-free.", descEn:'Switch Joy-Con drift, not centering. Hall effect joystick mod — never drift again.'},
+    {id:'console-screen', icon:'📱', title:'屏幕更换', titleEn:'Screen Replacement', desc:'Switch OLED/Switch/Lite屏幕碎裂漏液。OLED/LCD屏幕更换，含触摸校准。',descEn:"Switch OLED/Switch/Lite cracked screen/leaking. OLED/LCD screen replacement, including touch calibration.", descEn:'Switch OLED/Switch/Lite cracked screen. OLED/LCD replacement with touch calibration.'},
+    {id:'console-battery', icon:'🔋', title:'电池更换', titleEn:'Battery Service', desc:'Switch主机/手柄电池不耐用、鼓包、充不进电。原装规格电池。',descEn:"Switch console/controller battery: poor runtime, swollen, won't charge. OEM-spec battery.", descEn:'Switch console/controller battery drain, swelling. OEM spec battery.'},
+    {id:'console-cleaning', icon:'🧹', title:'清灰散热', titleEn:'Cleaning & Cooling', desc:'Switch发热严重、风扇异响。深度拆机清灰+换导热硅脂。',descEn:"Switch overheating, noisy fan. Deep teardown cleaning + thermal paste replacement.", descEn:'Switch overheating, fan noise. Deep clean + thermal paste.'},
+    {id:'console-mods', icon:'⚡', title:'破解改装', titleEn:'Console Mods', desc:'Switch OLED/Switch芯片破解系统安装、外壳DIY改色。',descEn:"Switch OLED/Switch chip mod system installation, DIY shell color customization.", descEn:'Switch OLED/Switch mod chip install, DIY shell color change.'},
   ]
 
   const models = [

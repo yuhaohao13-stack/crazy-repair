@@ -28,15 +28,15 @@ export default function HeadphonesRepair() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <h2 className="text-2xl font-bold text-gray-900 mb-6">{t('常见维修', 'Common Repairs')}</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {[{title:'耳机维修',titleEn:'Screen',desc:'AirPods/头戴耳机维修，声音小、不响、续航差。'},
-              {title:'电池更换',titleEn:'Battery',desc:'Headphones电池不耐用、鼓包、充不进电。原装规格电池。'},
-              {title:'充电口维修',titleEn:'Charging Port',desc:'Type-C口松动、接触不良、只能慢充。'},
-              {title:'主板维修',titleEn:'Motherboard',desc:'不开机、重启、充电IC故障、无服务。芯片级维修。'},
-              {title:'后盖更换',titleEn:'Back Glass',desc:'Headphones玻璃后盖碎裂更换。'},
-              {title:'刷机解锁',titleEn:'Flash/Unlock',desc:'系统卡顿、卡LOGO、忘记密码。'}].map((s,i) => (
+            {[{title:'耳机维修',titleEn:'Screen',desc:'AirPods/头戴耳机维修，声音小、不响、续航差。',descEn:"AirPods/headphones repair: low volume, no sound, poor battery life."},
+              {title:'电池更换',titleEn:'Battery',desc:'Headphones电池不耐用、鼓包、充不进电。原装规格电池。',descEn:"Headphones battery: poor runtime, swollen, won't charge. OEM-spec battery."},
+              {title:'充电口维修',titleEn:'Charging Port',desc:'Type-C口松动、接触不良、只能慢充。',descEn:"Loose Type-C port, poor contact, slow charging only."},
+              {title:'主板维修',titleEn:'Motherboard',desc:'不开机、重启、充电IC故障、无服务。芯片级维修。',descEn:"No power, restarting, charging IC fault, no service. Chip-level repair."},
+              {title:'后盖更换',titleEn:'Back Glass',desc:'Headphones玻璃后盖碎裂更换。',descEn:"Headphones cracked glass back cover replacement."},
+              {title:'刷机解锁',titleEn:'Flash/Unlock',desc:'系统卡顿、卡LOGO、忘记密码。',descEn:"System lag, stuck on logo, forgotten password."}].map((s,i) => (
               <div key={i} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
                 <h3 className="font-bold text-gray-900 mb-1">{lang==='zh'?s.title:s.titleEn}</h3>
-                <p className="text-sm text-gray-500">{lang==='zh'?s.desc:s.desc}</p>
+                <p className="text-sm text-gray-500">{lang==='zh'?s.desc:(s.descEn||s.desc)}</p>
               </div>
             ))}
           </div>

@@ -31,15 +31,15 @@ export default function ASUSRepair() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <h2 className="text-2xl font-bold text-gray-900 mb-6">{t('常见维修', 'Common Repairs')}</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {[{id:'screen-replacement', title:'屏幕更换', titleEn:'Screen Replacement', desc:'屏幕碎裂、漏液、花屏。原装品质屏幕更换。'},
-              {id:'battery-replacement', title:'电池更换', titleEn:'Battery Replacement', desc:'电池鼓包、不耐用、充不进电。原装规格电池。'},
-              {id:'keyboard-repair', title:'键盘维修', titleEn:'Keyboard Repair', desc:'按键不灵、键盘进水、个别键失灵。'},
-              {id:'cleaning', title:'清灰换硅脂', titleEn:'Cleaning & Cooling', desc:'深度拆机清灰+换导热硅脂。游戏本必做。'},
-              {id:'os-upgrade', title:'系统重装/升级', titleEn:'OS/Upgrade', desc:'Windows重装、加装固态、内存升级、数据备份。'},
-              {id:'other-issues', title:'其他故障', titleEn:'Other Issues', desc:'其他问题免费检测，加微信咨询。'}].map((s,i) => (
+            {[{id:'screen-replacement', title:'屏幕更换', titleEn:'Screen Replacement', desc:'屏幕碎裂、漏液、花屏。原装品质屏幕更换。',descEn:"Cracked screen, leaking, garbled display. OEM-quality screen replacement."},
+              {id:'battery-replacement', title:'电池更换', titleEn:'Battery Replacement', desc:'电池鼓包、不耐用、充不进电。原装规格电池。',descEn:"Swollen battery, poor runtime, won't charge. OEM-spec battery."},
+              {id:'keyboard-repair', title:'键盘维修', titleEn:'Keyboard Repair', desc:'按键不灵、键盘进水、个别键失灵。',descEn:"Unresponsive buttons, keyboard water damage, individual keys not working."},
+              {id:'cleaning', title:'清灰换硅脂', titleEn:'Cleaning & Cooling', desc:'深度拆机清灰+换导热硅脂。游戏本必做。',descEn:"Deep teardown cleaning + thermal paste replacement. Essential for gaming laptops."},
+              {id:'os-upgrade', title:'系统重装/升级', titleEn:'OS/Upgrade', desc:'Windows重装、加装固态、内存升级、数据备份。',descEn:"Windows reinstall, SSD addition, RAM upgrade, data backup."},
+              {id:'other-issues', title:'其他故障', titleEn:'Other Issues', desc:'其他问题免费检测，加微信咨询。',descEn:"Free diagnosis for other issues; contact via WeChat."}].map((s,i) => (
               <a key={i} href={`/asus-repair/${s.id}`} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 hover:shadow-md hover:-translate-y-0.5 transition-all block">
                 <h3 className="font-bold text-gray-900 mb-1">{lang==='zh'?s.title:s.titleEn}</h3>
-                <p className="text-sm text-gray-500">{lang==='zh'?s.desc:s.desc}</p>
+                <p className="text-sm text-gray-500">{lang==='zh'?s.desc:(s.descEn||s.desc)}</p>
               </a>
             ))}
           </div>

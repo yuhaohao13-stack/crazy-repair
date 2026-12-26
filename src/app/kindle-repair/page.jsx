@@ -9,10 +9,10 @@ export default function KindleRepair() {
   const t = (zh, en) => lang === 'zh' ? zh : en
 
   const services = [
-    {id:'screen', icon:'📖', title:'屏幕更换', titleEn:'Screen Replacement', desc:'Kindle/Kobo/BOOX电子墨水屏碎裂、显示异常、局部不显示。E-ink屏幕更换。', descEn:'Kindle/Kobo/BOOX e-ink screen cracked, display issues. E-ink screen replacement.'},
-    {id:'battery', icon:'🔋', title:'电池更换', titleEn:'Battery Service', desc:'Kindle电池不耐用、充不进电、续航大幅下降。原装规格电池更换。', descEn:'Kindle battery drain, no charge, reduced battery life. OEM spec battery.'},
-    {id:'charging-port', icon:'🔌', title:'充电口维修', titleEn:'Charging Port', desc:'Kindle Micro-USB/Type-C口松动、不充电。焊接维修更换。', descEn:'Kindle Micro-USB/Type-C port loose, not charging. Solder repair.'},
-    {id:'system-issues', icon:'🔄', title:'系统刷机', titleEn:'System Flash', desc:'Kindle卡LOGO、死机、系统崩溃、无法开机。系统刷机修复。', descEn:'Kindle stuck on logo, frozen, crashed. System flash restore.'},
+    {id:'screen', icon:'📖', title:'屏幕更换', titleEn:'Screen Replacement', desc:'Kindle/Kobo/BOOX电子墨水屏碎裂、显示异常、局部不显示。E-ink屏幕更换。',descEn:"Kindle/Kobo/BOOX e-ink screen cracked, display abnormal, partially blank. E-ink screen replacement.", descEn:'Kindle/Kobo/BOOX e-ink screen cracked, display issues. E-ink screen replacement.'},
+    {id:'battery', icon:'🔋', title:'电池更换', titleEn:'Battery Service', desc:'Kindle电池不耐用、充不进电、续航大幅下降。原装规格电池更换。',descEn:"Kindle battery poor runtime, won't charge, battery life significantly reduced. OEM-spec battery replacement.", descEn:'Kindle battery drain, no charge, reduced battery life. OEM spec battery.'},
+    {id:'charging-port', icon:'🔌', title:'充电口维修', titleEn:'Charging Port', desc:'Kindle Micro-USB/Type-C口松动、不充电。焊接维修更换。',descEn:"Kindle loose Micro-USB/Type-C port, not charging. Soldering repair/replacement.", descEn:'Kindle Micro-USB/Type-C port loose, not charging. Solder repair.'},
+    {id:'system-issues', icon:'🔄', title:'系统刷机', titleEn:'System Flash', desc:'Kindle卡LOGO、死机、系统崩溃、无法开机。系统刷机修复。',descEn:"Kindle stuck on logo, freezing, system crash, won't boot. System reflash repair.", descEn:'Kindle stuck on logo, frozen, crashed. System flash restore.'},
   ]
 
   const models = [

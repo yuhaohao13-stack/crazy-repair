@@ -31,15 +31,15 @@ export default function CameraRepair() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <h2 className="text-2xl font-bold text-gray-900 mb-6">{t('常见维修', 'Common Repairs')}</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {[{title:'相机屏幕更换',titleEn:'Screen',desc:'单反/微单/卡片机屏幕碎裂、漏液、显示异常，OLED/LCD均可换。'},
-              {title:'镜头维修',titleEn:'Lens',desc:'镜头进灰、对焦失灵、镜片发霉、防抖故障。'},
-              {title:'电池更换',titleEn:'Battery',desc:'相机电池不耐用、鼓包、充不进电。原装规格电池。'},
-              {title:'主板维修',titleEn:'Motherboard',desc:'不开机、按键失灵、充电IC故障。芯片级维修。'},
-              {title:'卡槽/接口维修',titleEn:'Card Slot',desc:'SD卡槽损坏、USB/HDMI接口松动更换。'},
-              {title:'进水处理',titleEn:'Water Damage',desc:'相机进水、镜头起雾，超声波清洗烘干。'}].map((s,i) => (
+            {[{title:'相机屏幕更换',titleEn:'Screen',desc:'单反/微单/卡片机屏幕碎裂、漏液、显示异常，OLED/LCD均可换。',descEn:"DSLR/mirrorless/compact camera screen cracked, leaking, display abnormal; OLED/LCD replacement available."},
+              {title:'镜头维修',titleEn:'Lens',desc:'镜头进灰、对焦失灵、镜片发霉、防抖故障。',descEn:"Dust in lens, autofocus failure, lens fungus, stabilization fault."},
+              {title:'电池更换',titleEn:'Battery',desc:'相机电池不耐用、鼓包、充不进电。原装规格电池。',descEn:"Camera battery poor runtime, swollen, won't charge. OEM-spec battery."},
+              {title:'主板维修',titleEn:'Motherboard',desc:'不开机、按键失灵、充电IC故障。芯片级维修。',descEn:"No power, unresponsive buttons, charging IC fault. Chip-level repair."},
+              {title:'卡槽/接口维修',titleEn:'Card Slot',desc:'SD卡槽损坏、USB/HDMI接口松动更换。',descEn:"SD card slot damaged, loose USB/HDMI port replacement."},
+              {title:'进水处理',titleEn:'Water Damage',desc:'相机进水、镜头起雾，超声波清洗烘干。',descEn:"Camera water damage, lens fogging; ultrasonic cleaning and drying."}].map((s,i) => (
               <div key={i} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
                 <h3 className="font-bold text-gray-900 mb-1">{lang==='zh'?s.title:s.titleEn}</h3>
-                <p className="text-sm text-gray-500">{lang==='zh'?s.desc:s.desc}</p>
+                <p className="text-sm text-gray-500">{lang==='zh'?s.desc:(s.descEn||s.desc)}</p>
               </div>
             ))}
           </div>
