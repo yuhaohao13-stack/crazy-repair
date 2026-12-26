@@ -242,7 +242,7 @@ export default async function CaseDetailPage({ params }) {
         <div className="mt-8 bg-blue-50 rounded-2xl p-6 text-center">
           <p className="font-semibold text-gray-800 mb-2">{lang === 'en' ? 'Have a similar problem with your device?' : '你的设备也有类似问题？'}</p>
           <p className="text-sm text-gray-500 mb-4">{lang === 'en' ? 'Free diagnosis, quote before repair, pay only when it works. 30-day warranty.' : '免费检测，先报价后维修，修好才收费。30天质保。'}</p>
-          <a href="/#contact" className="inline-block bg-blue-600 text-white font-semibold px-6 py-2.5 rounded-xl hover:bg-blue-700">📱 立即咨询</a>
+          <a href="/#contact" className="inline-block bg-blue-600 text-white font-semibold px-6 py-2.5 rounded-xl hover:bg-blue-700">{lang === 'en' ? '📱 Contact Us' : '📱 立即咨询'}</a>
         </div>
       </div>
     </div>

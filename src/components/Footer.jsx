@@ -24,7 +24,7 @@ export default function Footer() {
                 </a>
                 <a href="https://v.douyin.com/NvUr5C82ZDM/" target="_blank" rel="noopener" className="inline-flex items-center gap-2 hover:text-white transition-colors">
                   <span className="inline-flex items-center justify-center w-5 h-5 rounded bg-gradient-to-br from-[#00f2fe] to-[#fe2c55] text-white text-[10px] font-bold shrink-0">♪</span>
-                  <span>抖音：Crazy维修（抖音号 326759381）</span>
+                  <span>{t('抖音：Crazy维修（抖音号 326759381）', 'Douyin: Crazy Repair (ID 326759381)')}</span>
                 </a>
               </div>
             </div>

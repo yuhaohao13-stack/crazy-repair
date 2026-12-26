@@ -1,10 +1,13 @@
 'use client'
 import { useEffect, useState } from 'react'
+import { useSite } from '@/lib/SiteContext'
 
 const LS_KEY = 'crazy_case_likes'
 
 /** 案例详情页底部点赞按钮（同一浏览器防重复点赞） */
 export default function CaseLikeButton({ id, initialCount = 0, className = '' }) {
+  const { lang } = useSite()
+  const en = lang === 'en'
   const [count, setCount] = useState(initialCount || 0)
   const [liked, setLiked] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -44,10 +47,10 @@ export default function CaseLikeButton({ id, initialCount = 0, className = '' })
     <button
       onClick={like}
       disabled={liked || busy}
-      title={liked ? '已点赞' : '给这个案例点个赞'}
+      title={en ? (liked ? 'Liked' : 'Like this case') : (liked ? '已点赞' : '给这个案例点个赞')}
       className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold border border-gray-200 bg-white text-gray-600 transition-colors hover:bg-gray-50 disabled:cursor-default disabled:opacity-70 ${className}`}
     >
-      👍 {liked ? '已点赞' : '点赞'} <span className="font-bold">{count}</span>
+      👍 {en ? (liked ? 'Liked' : 'Like') : (liked ? '已点赞' : '点赞')} <span className="font-bold">{count}</span>
     </button>
   )
 }

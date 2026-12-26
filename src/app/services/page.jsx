@@ -102,7 +102,7 @@ export default function ServicesPage() {
                   <a key={i} href={b.l}
                      className="text-center px-3 py-4 rounded-xl bg-white border border-gray-100 shadow-sm hover:shadow-md hover:border-blue-300 hover:-translate-y-0.5 transition-all">
                     <div className="text-sm sm:text-base font-bold text-gray-800">{b.n}</div>
-                    <div className="text-xs text-gray-400 mt-1">{b.cn}</div>
+                    <div className="text-xs text-gray-400 mt-1">{lang === 'en' ? '' : b.cn}</div>
                     <div className="text-[11px] text-blue-500 mt-2">{t('查看服务 →', 'View →')}</div>
                   </a>
                 ))}
