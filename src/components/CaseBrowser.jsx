@@ -1,6 +1,8 @@
 'use client'
 import { useEffect, useMemo, useState } from 'react'
 import { Search } from 'lucide-react'
+import { useSite } from '@/lib/SiteContext'
+import { tagLabelEn } from '@/lib/caseTags'
 
 const LS_KEY = 'crazy_case_likes'
 const PAGE_STEP = 60
@@ -11,6 +13,7 @@ const PAGE_STEP = 60
  * initialLikes: {caseId: count}
  */
 export default function CaseBrowser({ cases = [], initialLikes = {} }) {
+  const { lang } = useSite()
   const [tab, setTab] = useState('latest')
   const [q, setQ] = useState('')
   const [applied, setApplied] = useState('')
@@ -152,7 +155,7 @@ export default function CaseBrowser({ cases = [], initialLikes = {} }) {
                   </div>
                 </a>
                 <div className="mt-2 flex items-center gap-2 text-xs text-gray-400 flex-wrap">
-                  <span className="bg-white border border-gray-200 rounded-full px-2 py-0.5 text-gray-500">{c.tag}</span>
+                  <span className="bg-white border border-gray-200 rounded-full px-2 py-0.5 text-gray-500">{lang === 'en' ? (tagLabelEn[c.tag] || c.tag) : c.tag}</span>
                   {c.date && <span>📅 {c.date}</span>}
                   <button
                     onClick={() => like(c.id)}
