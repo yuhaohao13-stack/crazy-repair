@@ -1,4 +1,6 @@
 import caseArticles from '../../../data/repair-case-articles'
+import caseArticlesEn from '../../../data/repair-case-articles-en'
+import { getSiteLang } from '../../../lib/site-lang'
 import { getDynamicArticle, getLikeCounts } from '../../../lib/case-store'
 import { notFound } from 'next/navigation'
 import Navbar from '../../../components/Navbar'
@@ -7,8 +9,12 @@ import CaseLikeButton from '../../../components/CaseLikeButton'
 import ShareButton from '../../../components/ShareButton'
 
 // 静态案例优先，其次管理员站内发布的动态案例
-async function findArticle(id) {
-  return caseArticles.find(a => a.id === id) || await getDynamicArticle(id)
+async function findArticle(id, lang) {
+  const pool = lang === 'en' ? caseArticlesEn : caseArticles
+  const found = pool.find(a => a.id === id)
+  if (found) return found
+  const dz = await getDynamicArticle(id)
+  return dz
 }
 
 // 轻量 markdown 渲染：处理 **加粗**、行内链接、- 列表、数字列表、标题、分隔线
@@ -156,14 +162,16 @@ function buildDescription(article) {
 
 export async function generateMetadata({ params }) {
   const { id } = await params
-  const article = await findArticle(id)
-  if (!article) return { title: '案例不存在' }
+  const { lang } = await getSiteLang()
+  const article = await findArticle(id, lang)
+  if (!article) return { title: lang === 'en' ? 'Case not found' : '案例不存在' }
   const desc = buildDescription(article)
   return {
     title: article.title.slice(0, 60),
     description: desc.slice(0, 300),
     keywords: buildKeywords(article),
-    alternates: { canonical: `https://www.crazy-repair.com/cases/${id}` },
+    alternates: { canonical: (lang === "en" ? "https://www.crazy-repair.com/en/cases/" : "https://www.crazy-repair.com/cases/") + id,
+      languages: { "zh-CN": "https://www.crazy-repair.com/cases/" + id, en: "https://www.crazy-repair.com/en/cases/" + id, "x-default": "https://www.crazy-repair.com/cases/" + id } },
     openGraph: {
       title: article.title.slice(0, 60),
       description: desc.slice(0, 150),
@@ -175,7 +183,8 @@ export async function generateMetadata({ params }) {
 
 export default async function CaseDetailPage({ params }) {
   const { id } = await params
-  const article = await findArticle(id)
+  const { lang } = await getSiteLang()
+  const article = await findArticle(id, lang)
   if (!article) notFound()
   const likes = await getLikeCounts()
 

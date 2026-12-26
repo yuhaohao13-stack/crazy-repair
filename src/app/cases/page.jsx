@@ -4,13 +4,15 @@ import Navbar from '../../components/Navbar'
 import Breadcrumb from '../../components/Breadcrumb'
 import CaseBrowser from '../../components/CaseBrowser'
 import CaseAdminPanel from '../../components/CaseAdminPanel'
+import { getSiteLang } from '../../lib/site-lang'
 
 export const revalidate = 300
 
 const slugForTag = (tag) => tagSlugMap[tag] || tag
 
 export default async function CasesPage() {
-  const [allCases, likes] = await Promise.all([getAllCaseIndex(), getLikeCounts()])
+  const { lang } = await getSiteLang()
+  const [allCases, likes] = await Promise.all([getAllCaseIndex(lang), getLikeCounts()])
 
   // 品牌标签（用于顶部入口，点击进对应分类页）
   const tagCounts = {}

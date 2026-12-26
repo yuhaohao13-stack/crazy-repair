@@ -5,6 +5,7 @@
 //   cases/<id>.json    → {id,title,tag,date,excerpt,content,images[],youtube_url,douyin_url,created_at}
 import { supabase } from './supabase-server'
 import staticIndex from '../data/case-articles-index'
+import staticIndexEn from '../data/case-articles-index-en'
 import { serverStorage } from '@/lib/local-storage'
 
 const BUCKET = 'case-articles'
@@ -31,9 +32,10 @@ export async function getDynamicIndex() {
 }
 
 // 全部案例索引 = 动态（新） + 静态
-export async function getAllCaseIndex() {
+export async function getAllCaseIndex(lang = 'zh') {
   const dyn = await getDynamicIndex()
-  return [...dyn, ...staticIndex]
+  const base = lang === 'en' ? staticIndexEn : staticIndex
+  return [...dyn, ...base]
 }
 
 // 取单个动态案例正文（静态案例由调用方读 repair-case-articles）
