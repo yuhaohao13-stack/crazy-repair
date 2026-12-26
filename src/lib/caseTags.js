@@ -43,3 +43,16 @@ const slugTagMap = Object.fromEntries(Object.entries(tagSlugMap).map(([k, v]) =>
 const tagOrder = ['iPhone','iPad','MacBook','三星','华为','小米','OPPO','vivo','一加','荣耀','摩托罗拉','红魔','华硕','联想','戴尔','惠普','HP','游戏机','相机','手表','耳机','Kobo电子书','Sharp','电脑/笔记本','手机通用','其他','图纸库']
 
 export { tagSlugMap, slugTagMap, tagOrder }
+
+
+// 英文标签（2026-12-27）
+export const tagLabelEn = {
+  'iPhone': 'iPhone', 'iPad': 'iPad', 'MacBook': 'MacBook', '三星': 'Samsung', 'Samsung': 'Samsung',
+  'Nothing': 'Nothing', 'Realme': 'Realme', 'Google Pixel': 'Google Pixel', 'Pixel': 'Google Pixel',
+  '中兴': 'ZTE', 'ZTE': 'ZTE', '华为': 'Huawei', '小米': 'Xiaomi', 'OPPO': 'OPPO', 'vivo': 'vivo',
+  '一加': 'OnePlus', '荣耀': 'Honor', '华硕': 'ASUS', '联想': 'Lenovo', '戴尔': 'Dell', '惠普': 'HP', 'HP': 'HP',
+  '游戏机': 'Console', '相机': 'Camera', '手表': 'Watch', '耳机': 'Headphones', 'Kobo电子书': 'Kobo eReader',
+  'Sharp': 'Sharp', '摩托罗拉': 'Motorola', '红魔': 'RedMagic', '电脑/笔记本': 'PC / Laptop',
+  '手机通用': 'General Phones', '其他': 'Other', '图纸库': 'Schematic Library', '其他安卓': 'Other Android',
+  '红米': 'Redmi', '魅族': 'Meizu', '努比亚': 'Nubia', '传音': 'Tecno', '苹果': 'Apple', '平板': 'Tablet'
+}

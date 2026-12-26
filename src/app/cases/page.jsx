@@ -1,5 +1,5 @@
 import { getAllCaseIndex, getLikeCounts } from '../../lib/case-store'
-import { tagOrder, tagSlugMap } from '../../lib/caseTags'
+import { tagOrder, tagSlugMap, tagLabelEn } from '../../lib/caseTags'
 import Navbar from '../../components/Navbar'
 import Breadcrumb from '../../components/Breadcrumb'
 import CaseBrowser from '../../components/CaseBrowser'
@@ -27,9 +27,10 @@ export default async function CasesPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="max-w-3xl">
-              <h1 className="text-3xl sm:text-4xl font-bold mb-3">维修案例库</h1>
+              <h1 className="text-3xl sm:text-4xl font-bold mb-3">{lang === 'en' ? 'Repair Case Library' : '维修案例库'}</h1>
               <p className="text-blue-100 leading-relaxed">
-                {allCases.length}+ 篇真实维修案例文章——换屏、换电池、不开机、进水、主板维修、扩容、清灰……全部来自 Crazy维修 实战记录（含图文过程）。可按最新/热帖浏览、搜索关键词，或点品牌看分类案例。
+                {lang === 'en' ? 'Real repair case write-ups: screens, batteries, no-boot, liquid damage, board repair, upgrades, cleaning — all from real Crazy Repair jobs. Browse by newest or hottest, search by keyword, or pick a brand.' : null}
+                {lang !== "en" && (<>{allCases.length}+ 篇真实维修案例文章——换屏、换电池、不开机、进水、主板维修、扩容、清灰……全部来自 Crazy维修 实战记录（含图文过程）。可按最新/热帖浏览、搜索关键词，或点品牌看分类案例。</>)}
               </p>
             </div>
             <div className="shrink-0 pt-1">
@@ -39,7 +40,7 @@ export default async function CasesPage() {
           <div className="flex flex-wrap gap-2 mt-5">
             {sortedTags.map(tag => (
               <a key={tag} href={`/cases/tag/${slugForTag(tag)}`} className="bg-white/15 hover:bg-white/25 backdrop-blur px-3 py-1 rounded-full text-sm transition-colors">
-                {tag}（{tagCounts[tag]}）
+                {lang === 'en' ? (tagLabelEn[tag] || tag) : tag}（{tagCounts[tag]}）
               </a>
             ))}
           </div>
