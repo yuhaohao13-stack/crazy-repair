@@ -99,8 +99,8 @@ export default function CaseBrowser({ cases = [], initialLikes = {} }) {
       {/* 控制条：最新 / 热帖 + 搜索 */}
       <div className="flex flex-wrap items-center gap-2 mb-5">
         <div className="flex rounded-xl bg-gray-100 p-1 shrink-0">
-          <button onClick={() => { setTab('latest'); setVisible(PAGE_STEP) }} className={tabBtn('latest', '最新')}>🕒 最新</button>
-          <button onClick={() => { setTab('hot'); setVisible(PAGE_STEP) }} className={tabBtn('hot', '热帖')}>🔥 热帖</button>
+          <button onClick={() => { setTab('latest'); setVisible(PAGE_STEP) }} className={tabBtn('latest', '最新')}>{lang === 'en' ? '🕒 Latest' : '🕒 最新'}</button>
+          <button onClick={() => { setTab('hot'); setVisible(PAGE_STEP) }} className={tabBtn('hot', '热帖')}>{lang === 'en' ? '🔥 Hottest' : '🔥 热帖'}</button>
         </div>
 
         <div className="relative flex-1 min-w-[200px] max-w-md">
@@ -110,7 +110,7 @@ export default function CaseBrowser({ cases = [], initialLikes = {} }) {
             value={q}
             onChange={e => setQ(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); doSearch() } }}
-            placeholder="搜索全部维修案例，如：屏幕、电池、不开机、进水、换电…"
+            placeholder={lang === 'en' ? "Search all repair cases: screen, battery, no power, liquid..." : "搜索全部维修案例，如：屏幕、电池、不开机、进水、换电…"}
             className="w-full pl-9 pr-3 py-2 rounded-xl border border-gray-200 bg-white text-gray-900 placeholder:text-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-400"
           />
         </div>
@@ -118,7 +118,7 @@ export default function CaseBrowser({ cases = [], initialLikes = {} }) {
           onClick={doSearch}
           className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2 rounded-xl transition-colors inline-flex items-center gap-1.5"
         >
-          <Search size={14} /> 搜索
+          <Search size={14} /> {lang === 'en' ? 'Search' : '搜索'}
         </button>
         {(applied || q) && (
           <button onClick={clearSearch} className="text-sm text-gray-400 hover:text-gray-700 px-2">清除</button>
@@ -126,14 +126,14 @@ export default function CaseBrowser({ cases = [], initialLikes = {} }) {
       </div>
 
       <p className="text-xs text-gray-400 mb-4">
-        共 {list.length} 篇{applied ? `（搜索「${applied}」）` : ''} · {tab === 'hot' ? '按点赞数排序' : '按最新排序'}
+        {lang === 'en' ? list.length : '共'} {lang === 'en' ? 'cases' : '篇'}{applied ? `（搜索「${applied}」）` : ''} · {lang === 'en' ? (tab === 'hot' ? 'sorted by likes' : 'sorted by newest') : (tab === 'hot' ? '按点赞数排序' : '按最新排序')}
       </p>
 
       {shown.length === 0 ? (
         <div className="text-center py-16 text-gray-400">
           <div className="text-4xl mb-3">🔍</div>
           <p className="font-medium text-gray-500">没有找到相关案例</p>
-          <p className="text-sm mt-1">试试搜索：屏幕、电池、不开机、进水…</p>
+          <p className="text-sm mt-1">{lang === 'en' ? 'Try searching: screen, battery, no power, liquid...' : '试试搜索：屏幕、电池、不开机、进水…'}</p>
         </div>
       ) : (
         <div className="grid sm:grid-cols-2 gap-3">
@@ -178,7 +178,7 @@ export default function CaseBrowser({ cases = [], initialLikes = {} }) {
             onClick={() => setVisible(v => v + PAGE_STEP)}
             className="bg-white border border-gray-200 hover:border-blue-400 hover:text-blue-600 text-gray-600 text-sm font-semibold px-6 py-2.5 rounded-xl transition-colors"
           >
-            加载更多（还有 {list.length - visible} 篇）
+            {lang === 'en' ? ('Load more (' + (list.length - visible) + ' left)') : ('加载更多（还有 ' + (list.length - visible) + ' 篇）')}
           </button>
         </div>
       )}
