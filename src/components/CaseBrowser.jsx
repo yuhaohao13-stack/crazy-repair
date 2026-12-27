@@ -160,7 +160,7 @@ export default function CaseBrowser({ cases = [], initialLikes = {} }) {
                   <button
                     onClick={() => like(c.id)}
                     disabled={liked || busyId === c.id}
-                    title={liked ? '已点赞' : '点赞'}
+                    title={lang === 'en' ? (liked ? 'Liked' : 'Like') : (liked ? '已点赞' : '点赞')}
                     className="ml-auto inline-flex items-center gap-1 rounded-full px-2.5 py-1 border border-gray-200 bg-white text-gray-500 transition-colors hover:bg-gray-50 disabled:cursor-default disabled:opacity-70"
                   >
                     👍 {likes[c.id] || 0}

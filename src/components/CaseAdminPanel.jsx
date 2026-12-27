@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { tagOrder } from '../lib/caseTags'
+import { useSite } from '../lib/SiteContext'
 
 /**
  * /cases 页面的管理员发布入口
@@ -9,6 +10,7 @@ import { tagOrder } from '../lib/caseTags'
  * 发布后案例即时出现在 /cases（无需重新部署）
  */
 export default function CaseAdminPanel() {
+  const { lang } = useSite()
   const [open, setOpen] = useState(false)
   const [token, setToken] = useState('')
 
@@ -160,14 +162,14 @@ export default function CaseAdminPanel() {
         onClick={() => setOpen(true)}
         className="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 backdrop-blur text-white text-sm font-semibold px-4 py-2 rounded-xl transition-colors border border-white/25"
       >
-        <span>🔐</span> 管理员发布案例
+        <span>🔐</span> {lang === 'en' ? 'Admin: publish case' : '管理员发布案例'}
       </button>
 
       {open && (
         <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/50 p-4 sm:p-8 text-gray-900">
           <div className="w-full max-w-2xl bg-white rounded-2xl shadow-2xl">
             <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
-              <h3 className="font-bold text-gray-900">🔐 管理员发布维修案例</h3>
+              <h3 className="font-bold text-gray-900">{lang === 'en' ? '🔐 Admin: publish a repair case' : '🔐 管理员发布维修案例'}</h3>
               <button onClick={() => setOpen(false)} className="text-gray-400 hover:text-gray-700 text-xl leading-none">×</button>
             </div>
 

@@ -217,7 +217,7 @@ export default function Navbar() {
             {/* 抖音 */}
             <a href="https://v.douyin.com/NvUr5C82ZDM/" target="_blank" rel="noopener"
               className="flex items-center gap-1 bg-gradient-to-r from-[#00f2fe] to-[#fe2c55] text-white hover:opacity-90 text-xs font-bold px-2.5 py-1.5 rounded-lg transition-all shadow-sm shrink-0"
-              title="浩哥维修实录 @Crazy维修 抖音">
+              title={lang === 'en' ? 'HaoGe Repairs — Douyin (TikTok China)' : '浩哥维修实录 @Crazy维修 抖音'}>
               <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" className="shrink-0">
                 <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.88 2.89 2.89 0 0 1-2.88-2.88 2.89 2.89 0 0 1 2.88-2.88c.35 0 .69.06 1.01.18V8.48a6.34 6.34 0 0 0-1.01-.08C5.9 8.4 3 11.3 3 14.86c0 3.56 2.9 6.46 6.46 6.46 3.56 0 6.46-2.9 6.46-6.46V9.33a8.28 8.28 0 0 0 4.67 1.4v-3.4a4.84 4.84 0 0 1-1-.64z"/>
               </svg>
@@ -227,7 +227,7 @@ export default function Navbar() {
             {/* YouTube */}
             <a href="https://www.youtube.com/@crazyrepairsg" target="_blank" rel="noopener"
               className="flex items-center gap-1 bg-[#ff0000] hover:bg-[#d90000] text-white text-xs font-bold px-2.5 py-1.5 rounded-lg transition-all shadow-sm shrink-0"
-              title="Crazy Repair 维修视频 @crazyrepairsg YouTube">
+              title={lang === 'en' ? 'Crazy Repair repair videos @crazyrepairsg on YouTube' : 'Crazy Repair 维修视频 @crazyrepairsg YouTube'}>
               <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" className="shrink-0">
                 <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/>
               </svg>
