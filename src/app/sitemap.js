@@ -61,23 +61,15 @@ export default function sitemap() {
   const zhUrl = (p) => p === '' ? BASE : `${BASE}${p}`
   const enUrl = (p) => `${BASE}/en${p}`
 
-  // 中文静态页 + hreflang 交替链接
+  // 2026-12-31 GSC 修复：站点中文路径 307 跳 /en，Google 判自动重定向不入索引 → sitemap 只放最终 /en URL
   const staticEntries = STATIC_PATHS.map((p) => ({
-    url: zhUrl(p),
-    lastModified: now,
-    changeFrequency: p === '' || p === '/cases' ? 'daily' : 'weekly',
-    priority: p === '' ? 1.0 : p === '/cases' ? 0.9 : 0.7,
-    alternates: { languages: { 'zh-CN': zhUrl(p), en: enUrl(p), 'x-default': zhUrl(p) } },
-  }))
-
-  // 英文静态页（/en 前缀，SSR 英文内容）
-  const enEntries = STATIC_PATHS.map((p) => ({
     url: enUrl(p),
     lastModified: now,
     changeFrequency: p === '' || p === '/cases' ? 'daily' : 'weekly',
-    priority: p === '' ? 0.9 : p === '/cases' ? 0.8 : 0.6,
-    alternates: { languages: { 'zh-CN': zhUrl(p), en: enUrl(p), 'x-default': zhUrl(p) } },
+    priority: p === '' ? 1.0 : p === '/cases' ? 0.9 : 0.7,
+    alternates: { languages: { en: enUrl(p) } },
   }))
+  const enEntries = []
 
   // 2026-11-09 SEO 调整：只提交近 36 个月的案例（约 487 条），其余靠内链被发现。
   // 原因：1,388 条同构案例全量提交 → Search Console 显示 906/1516 未收录，
@@ -89,14 +81,14 @@ export default function sitemap() {
   const caseEntries = (caseArticles || [])
     .filter((c) => safeDate(c.date) >= cutoff)
     .map((c) => ({
-      url: `${BASE}/cases/${c.id}`,
+      url: `${BASE}/en/cases/${c.id}`,
       lastModified: safeDate(c.date),
       changeFrequency: 'monthly',
       priority: 0.8,
     }))
 
   const tagEntries = Object.keys(slugTagMap || {}).map((slug) => ({
-    url: `${BASE}/cases/tag/${slug}`,
+    url: `${BASE}/en/cases/tag/${slug}`,
     lastModified: now,
     changeFrequency: 'weekly',
     priority: 0.6,

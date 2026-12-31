@@ -2,7 +2,7 @@ import caseArticles from '../../../data/repair-case-articles'
 import caseArticlesEn from '../../../data/repair-case-articles-en'
 import { getSiteLang } from '../../../lib/site-lang'
 import { getDynamicArticle, getLikeCounts } from '../../../lib/case-store'
-import { notFound } from 'next/navigation'
+import { permanentRedirect } from 'next/navigation'
 import Navbar from '../../../components/Navbar'
 import Breadcrumb from '../../../components/Breadcrumb'
 import CaseLikeButton from '../../../components/CaseLikeButton'
@@ -185,7 +185,8 @@ export default async function CaseDetailPage({ params }) {
   const { id } = await params
   const { lang } = await getSiteLang()
   const article = await findArticle(id, lang)
-  if (!article) notFound()
+  // 已删除/不存在的案例（GSC 2026-12-28 报 404）→ 301 回案例库，别让 Google 留 404
+  if (!article) permanentRedirect('/cases')
   const likes = await getLikeCounts()
 
   return (

@@ -16,8 +16,8 @@ async function getTagArticles(tag, lang) {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params
-  const tag = resolveTag(slug)
   const { lang } = await getSiteLang()
+  const tag = await resolveTagLoose(slug, lang)
   if (!tag) return { title: lang === 'en' ? 'Category not found' : '分类不存在' }
   const articles = await getTagArticles(tag, lang)
   const count = articles.length
@@ -55,11 +55,25 @@ function resolveTag(slug) {
   return slugTagMap[slug] || slugTagMap[String(slug).toLowerCase()]
 }
 
+// 旧式/未编码 tag 链接（例 /cases/tag/Google Pixel 10 Pro XL）→ 按真实 tag 名再匹配一次，别给 404
+async function resolveTagLoose(slug, lang) {
+  const t = resolveTag(slug)
+  if (t) return t
+  let dec = String(slug || '')
+  try { dec = decodeURIComponent(dec) } catch {}
+  const want = dec.toLowerCase().replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim()
+  try {
+    const all = await getAllCaseIndex(lang)
+    const hit = (all || []).find(c => String(c.tag || '').toLowerCase().replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim() === want)
+    return hit ? hit.tag : null
+  } catch { return null }
+}
+
 export default async function CaseTagPage({ params }) {
   const { slug } = await params
-  const tag = resolveTag(slug)
-  if (!tag) notFound()
   const { lang } = await getSiteLang()
+  const tag = await resolveTagLoose(slug, lang)
+  if (!tag) notFound()
   const en = lang === 'en'
   const articles = await getTagArticles(tag, lang)
   const label = en ? (tagLabelEn[tag] || tag) : tag

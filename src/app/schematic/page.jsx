@@ -113,7 +113,7 @@ export default async function SchematicPage() {
         <section>
           <h3 style={S.h3}>{T('图纸库简介', 'About the library')}</h3>
           <p style={S.p}>
-            {T('190 个加密图纸包、约 220GB：手机 18 组、笔记本 5 组、台式机主板 48 个品牌、显卡 NVIDIA、维修视频课程 8 套。', '190 encrypted packs, about 220GB: 18 phone sets, 5 laptop sets, 48 desktop motherboard brands, NVIDIA graphics cards, 8 repair video courses.')}<br />
+            {T('126 个加密图纸包、138GB：手机 18 组、笔记本 5 组、台式机主板 48 个品牌、显卡 NVIDIA、维修视频课程 8 套。', '126 encrypted packs, 138GB: 18 phone sets, 5 laptop sets, 48 desktop motherboard brands, NVIDIA graphics cards, 8 repair video courses.')}<br />
             {T('全部 AES-256 加密；每页带你的机器码水印。', 'All AES-256 encrypted; every page carries your machine-code watermark.')}
           </p>
         </section>
