@@ -19,6 +19,7 @@ export default function OnePlusRepair() {
   ]
 
   const models = [
+    t('OnePlus Turbo 7 / Turbo 7 Pro（10000mAh）', 'OnePlus Turbo 7 / Turbo 7 Pro (10000mAh)'),
     t('OnePlus 16 / 15 / 13 / 13R / 12 / 12R', 'OnePlus 16 / 15 / 13 / 13R / 12 / 12R'),
     t('OnePlus Open 2 / Open (折叠屏)', 'OnePlus Open 2 / Open (foldable)'),
     t('OnePlus 13 / 13R / 12 / 12R', 'OnePlus 13 / 13R / 12 / 12R'),

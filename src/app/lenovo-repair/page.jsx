@@ -20,6 +20,7 @@ export default function LenovoRepair() {
   ]
 
   const models = [
+    t('ThinkBook 14x (2026, 2.8K OLED) / IdeaPad Vibe 14AHP12 (2026)', 'ThinkBook 14x (2026, 2.8K OLED) / IdeaPad Vibe 14AHP12 (2026)'),
     t('ThinkPad X1 Carbon Gen 14 (2026) / Gen 13 / Gen 12 / Gen 11', 'ThinkPad X1 Carbon Gen 14 (2026) / Gen 13 / Gen 12 / Gen 11'),
     t('ThinkPad T16 Gen 4 / T14p Gen 4 / T14s Gen 6 / T14 Gen 5', 'ThinkPad T16 Gen 4 / T14p Gen 4 / T14s Gen 6 / T14 Gen 5'),
     t('Yoga Pro 9i (2025) / Yoga 9i / Yoga Slim 7x Gen 11 / Yoga Slim 7i', 'Yoga Pro 9i (2025) / Yoga 9i / Yoga Slim 7x Gen 11 / Yoga Slim 7i'),

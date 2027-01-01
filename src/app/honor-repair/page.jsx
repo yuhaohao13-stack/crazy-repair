@@ -19,6 +19,9 @@ export default function HonorRepair() {
   ]
 
   const models = [
+    t('X90 Pro Max / X80 Pro Max / X70 / X60 Pro / X60', 'X90 Pro Max / X80 Pro Max / X70 / X60 Pro / X60'),
+    t('Honor 700 Pro / 700 / 700S', 'Honor 700 Pro / 700 / 700S'),
+    t('Honor WIN2 / WIN RT2 / WIN Turbo2（电竞系列）', 'Honor WIN2 / WIN RT2 / WIN Turbo2 (gaming)'),
     t('Robot Phone（机器人手机）', 'Robot Phone'),
     t('Magic9 Pro Max / Magic9 / Magic9 超能版', 'Magic9 Pro Max / Magic9 / Magic9 Ultimate'),
     t('Magic 8 Pro / Magic 8 / Magic 8 Pro Air / Magic 7 Pro / Magic 7 / Magic 7 Lite', 'Magic 8 Pro / Magic 8 / Magic 8 Pro Air / Magic 7 Pro / Magic 7 / Magic 7 Lite'),
@@ -26,7 +29,7 @@ export default function HonorRepair() {
     t('Honor 600S / 600 Pro / 600 / 600 超级版 / 300 Ultra / 300 Pro / 300 / 200 Pro / 200', 'Honor 600S / 600 Pro / 600 / 600 Super / 300 Ultra / 300 Pro / 300 / 200 Pro / 200'),
     t('Honor X80 Pro Max / X70 / X60 Pro / X60 / X50 Pro / X50', 'Honor X80 Pro Max / X70 / X60 Pro / X60 / X50 Pro / X50'),
     t('Honor 90 GT / 80 GT / 100 / 90 / 80', 'Honor 90 GT / 80 GT / 100 / 90 / 80'),
-    t('Honor Pad 9 / Pad X9 / Pad 8', 'Honor Pad 9 / Pad X9 / Pad 8'),
+    t('Honor Pad X10 Note / Pad 9 / Pad X9 / Pad 8', 'Honor Pad X10 Note / Pad 9 / Pad X9 / Pad 8'),
     t('Honor View / Play系列', 'Honor View / Play series'),
   ]
 

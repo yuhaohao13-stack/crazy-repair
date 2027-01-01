@@ -29,7 +29,8 @@ export default function SamsungRepair() {
       t('Galaxy Z Fold 8 Ultra / Fold 8 / Fold 7 / Fold 6', 'Galaxy Z Fold 8 Ultra / Fold 8 / Fold 7 / Fold 6'),
       t('Galaxy Z Flip 8 / Flip 7 / Flip 6 / Flip 5', 'Galaxy Z Flip 8 / Flip 7 / Flip 6 / Flip 5'),
       t('Galaxy A57 / A56 / A55 / A54 / A37 / A36 / A35 / A27', 'Galaxy A57 / A56 / A55 / A54 / A37 / A36 / A35 / A27'),
-      t('Galaxy Note 20 Ultra / Note 20 / Note 10', 'Galaxy Note 20 Ultra / Note 20 / Note 10')
+      t('Galaxy Note 20 Ultra / Note 20 / Note 10', 'Galaxy Note 20 Ultra / Note 20 / Note 10'),
+      t('Galaxy Book6 14" (2026) 笔记本', 'Galaxy Book6 14" (2026) laptop')
   ]
 
   return (

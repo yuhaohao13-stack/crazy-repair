@@ -25,7 +25,7 @@ export default function Home() {
       link: '/phone-repair',
       title: t('手机维修', 'Phone Repair'),
       summary: t('苹果/三星/华为/小米/OPPO/vivo/OnePlus/荣耀/Google Pixel 等全品牌', 'Apple/Samsung/Huawei/Xiaomi/OPPO/vivo/OnePlus/Honor/Google Pixel & more'),
-      brands: t('覆盖 iPhone 18 Pro/Pro Max/iPhone Duo（折叠）/17/16/15 全系，三星 S26/Z Flip 8/Z/A 系列，华为 Mate X8/Mate 90 Air/Mate 90/Mate 80/Pura 90/畅享100/nova 16，小米 18 Pro/小米 17/Redmi K100 全系，OPPO Reno 17/Find X10，vivo X500/iQOO 16，OnePlus 16，荣耀 Magic9/600S/Robot Phone，Google Pixel 11 全系列', 'iPhone 18 Pro/Pro Max/iPhone Duo (foldable)/17/16/15 all series, Samsung S26/Z Flip 8/Z/A series, Huawei Mate X8/Mate 90 Air/Mate 90/Mate 80/Pura 90/Enjoy 100/nova 16, Xiaomi 18 Pro/17/Redmi K100 all models, OPPO Reno 17/Find X10, vivo X500/iQOO 16, OnePlus 16, Honor Magic9/600S/Robot Phone, Google Pixel 11 all series'),
+      brands: t('覆盖 iPhone 18 Pro/Pro Max/iPhone Duo（折叠）/17/16/15 全系，三星 S26/Z Flip 8/Z/A 系列，华为 Mate X8/Mate 90 Air/Mate 90/Mate 80/Pura 90/畅享100/nova 16，小米 18/18 Pro/小米 17/Redmi Note 18/Redmi K100 全系，OPPO Reno 17/A7 Ultra/Find X10，vivo S70/X500/iQOO 16，OnePlus 16/Turbo 7，荣耀 Magic9/X90 Pro Max/700/600S/Robot Phone，Motorola Signature 27，Google Pixel 11 全系列', 'iPhone 18 Pro/Pro Max/iPhone Duo (foldable)/17/16/15 all series, Samsung S26/Z Flip 8/Z/A series, Huawei Mate X8/Mate 90 Air/Mate 90/Mate 80/Pura 90/Enjoy 100/nova 16, Xiaomi 18/18 Pro/17/Redmi Note 18/Redmi K100 all models, OPPO Reno 17/A7 Ultra/Find X10, vivo S70/X500/iQOO 16, OnePlus 16/Turbo 7, Honor Magic9/X90 Pro Max/700/600S/Robot Phone, Motorola Signature 27, Google Pixel 11 all series'),
       details: [
         { name: t('屏幕更换', 'Screen Replacement'), desc: t('内外屏总成更换，原装品质/国产高性价比可选。含专业密封胶恢复防水性。iPhone OLED/三星AMOLED/各种屏幕都做。', 'Full assembly replacement. OEM quality or affordable options. Includes waterproof sealant. iPhone OLED, Samsung AMOLED, all screen types handled.') },
         { name: t('电池更换', 'Battery Replacement'), desc: t('原装品质电池，容量达标不虚标。更换后自动检测健康度，告别续航焦虑。iPhone/安卓全系列电池现货。', 'Quality batteries with accurate capacity. Health check after replacement. iPhone & Android batteries in stock.') },
@@ -42,7 +42,7 @@ export default function Home() {
       link: '/computer-repair',
       title: t('电脑维修', 'Computer Repair'),
       summary: t('台式机、笔记本、MacBook、iMac 各类故障', 'Desktop, laptop, MacBook & iMac repair'),
-      brands: t('联想/Lenovo/Dell/HP/华硕/ASUS/Apple MacBook(Pro/Air)/iMac/华为 MateBook 全系列 + Surface/小米/荣耀笔记本', 'Lenovo/Dell/HP/ASUS/Apple MacBook (Pro/Air)/iMac/Huawei MateBook all series + Surface/Xiaomi/Honor laptops'),
+      brands: t('联想/Lenovo（ThinkBook 14x 2026）/Dell/HP/华硕/ASUS（TUF Gaming A14 2026）/MSI Prestige N16 Flip/Apple MacBook(Pro/Air)/iMac/华为 MateBook/三星 Galaxy Book6 全系列 + Surface/小米/荣耀笔记本', 'Lenovo (ThinkBook 14x 2026)/Dell/HP/ASUS (TUF Gaming A14 2026)/MSI Prestige N16 Flip/Apple MacBook (Pro/Air)/iMac/Huawei MateBook/Samsung Galaxy Book6 all series + Surface/Xiaomi/Honor laptops'),
       details: [
         { name: t('MacBook 维修', 'MacBook Repair'), desc: t('MacBook Pro/Air 全型号（A1278/A1466/A1706/A1989/A2141/A2337等）。屏幕、键盘、电池、进水、键盘粘滞、不充电通病。', 'MacBook Pro/Air all models (A1278/A1466/A1706/A1989/A2141/A2337 etc). Screen, keyboard, battery, water damage, sticky keys, no charging.') },
         { name: t('系统安装', 'OS Installation'), desc: t('Windows/Mac 系统重装、双系统安装、系统崩溃恢复、驱动安装、换固态硬盘后系统迁移。', 'Windows/Mac reinstall, dual boot, crash recovery, driver setup, SSD migration.') },
@@ -59,7 +59,7 @@ export default function Home() {
       link: '/tablet-repair',
       title: t('平板维修', 'Tablet Repair'),
       summary: t('iPad/安卓平板/电子书全系列', 'iPad/Android tablet/e-reader all series'),
-      brands: t('iPad Pro/Air/Mini 全代 + 三星Tab/华为MatePad/小米Pad/荣耀平板 + Kindle电子书', 'iPad Pro/Air/Mini all gens + Samsung Tab/Huawei MatePad/Xiaomi Pad/Honor Pad + Kindle e-reader'),
+      brands: t('iPad Pro/Air/Mini 全代 + 三星Tab/华为MatePad/小米Pad/荣耀平板 X10 Note + Kindle电子书', 'iPad Pro/Air/Mini all gens + Samsung Tab/Huawei MatePad/Xiaomi Pad/Honor Pad X10 Note + Kindle e-reader'),
       details: [
         { name: t('iPad 屏幕更换', 'iPad Screen Repair'), desc: t('iPad Pro 12.9/11寸、iPad Air、iPad Mini、iPad 数字系列。内外屏更换，支持原彩显示。碎裂/漏液/触摸不灵。', 'iPad Pro 12.9/11", iPad Air, iPad Mini, iPad digital series. Screen repair with True Tone support. Cracked/leaking/unresponsive.') },
         { name: t('平板电池更换', 'Tablet Battery'), desc: t('iPad/安卓平板电池不耐用、鼓包、充不进电。原装规格电池，更换后续航恢复。iPad拆机换电池需要专业工具和手艺。', 'iPad/Android tablet battery swelling, not charging, short life. OEM spec replacements. iPad battery swap requires skill & proper tools.') },

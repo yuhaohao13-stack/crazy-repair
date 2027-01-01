@@ -19,6 +19,7 @@ export default function VIVORepair() {
   ]
 
   const models = [
+    t('S70 / S70 旗舰版', 'S70 / S70 Flagship'),
     t('X500 Pro Max / X500 Pro / X500', 'X500 Pro Max / X500 Pro / X500'),
     t('X300 Ultra / X300s / X300 Pro / X300 / X300 FE', 'X300 Ultra / X300s / X300 Pro / X300 / X300 FE'),
     t('X200 Pro / X200 / X200 Pro Mini', 'X200 Pro / X200 / X200 Pro Mini'),

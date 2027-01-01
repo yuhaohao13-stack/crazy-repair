@@ -25,7 +25,7 @@ export default function MSIRepair() {
     t('Titan 18 HX (2025) / GT77 HX', 'Titan 18 HX (2025) / GT77 HX'),
     t('Katana 17 / 15 / GF76 / GF66', 'Katana 17 / 15 / GF76 / GF66'),
     t('Sword 17 / 15 / Cyborg 15', 'Sword 17 / 15 / Cyborg 15'),
-    t('Prestige 16 / 14 创作者本', 'Prestige 16 / 14 creator laptops'),
+    t('Prestige N16 Flip AI+ (2026, RTX Spark) / Prestige 16 / 14 创作者本', 'Prestige N16 Flip AI+ (2026, RTX Spark) / Prestige 16 / 14 creator laptops'),
     t('MSI台式机 / 一体机', 'MSI desktop / all-in-one'),
   ]
 

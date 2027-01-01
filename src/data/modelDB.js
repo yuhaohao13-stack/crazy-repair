@@ -259,6 +259,10 @@ const modelDB = [
   { brand: 'Huawei', model: 'MateBook D16', page: '/computer-repair', issues: ['屏幕更换', '电池更换'] },
 
   // === Xiaomi / Redmi ===
+  { brand: 'Xiaomi', model: 'Redmi Note 18 Pro Max', page: '/xiaomi-repair', issues: ['屏幕更换', '电池更换', '后盖更换'] },
+  { brand: 'Xiaomi', model: 'Redmi Note 18 Pro', page: '/xiaomi-repair', issues: ['屏幕更换', '电池更换', '后盖更换'] },
+  { brand: 'Xiaomi', model: 'Redmi Note 18', page: '/xiaomi-repair', issues: ['屏幕更换', '电池更换'] },
+  { brand: 'Xiaomi', model: 'Xiaomi 18', page: '/xiaomi-repair', issues: ['屏幕更换', '电池更换', '摄像头维修', '刷机'] },
   { brand: 'Xiaomi', model: 'Xiaomi 18 Pro Max', page: '/xiaomi-repair', issues: ['屏幕更换', '电池更换', '摄像头维修', '刷机'] },
   { brand: 'Xiaomi', model: 'Xiaomi 18 Pro', page: '/xiaomi-repair', issues: ['屏幕更换', '电池更换', '摄像头维修'] },
   { brand: 'Xiaomi', model: 'Xiaomi 17 Ultra', page: '/xiaomi-repair', issues: ['屏幕更换', '电池更换', '摄像头维修', '刷机'] },
@@ -337,6 +341,7 @@ const modelDB = [
   { brand: 'Xiaomi', model: 'Redmi 9/10', page: '/xiaomi-repair', issues: ['屏幕更换', '电池更换', '刷机解锁'] },
 
   // === OPPO ===
+  { brand: 'OPPO', model: 'OPPO A7 Ultra', page: '/oppo-repair', issues: ['屏幕更换', '电池更换', '后盖更换'] },
   { brand: 'OPPO', model: 'Find X10 Pro Max', page: '/oppo-repair', issues: ['屏幕更换', '电池更换', '摄像头维修', '后盖更换'] },
   { brand: 'OPPO', model: 'Find X10', page: '/oppo-repair', issues: ['屏幕更换', '电池更换', '摄像头维修'] },
   { brand: 'OPPO', model: 'Find X9 Ultra', page: '/oppo-repair', issues: ['屏幕更换', '电池更换', '摄像头维修', '后盖更换'] },
@@ -386,6 +391,8 @@ const modelDB = [
   { brand: 'OPPO', model: 'OPPO A18', page: '/oppo-repair', issues: ['屏幕更换', '电池更换'] },
 
   // === VIVO / iQOO ===
+  { brand: 'VIVO', model: 'vivo S70 旗舰版', page: '/vivo-repair', issues: ['屏幕更换', '电池更换', '摄像头维修'] },
+  { brand: 'VIVO', model: 'vivo S70', page: '/vivo-repair', issues: ['屏幕更换', '电池更换'] },
   { brand: 'VIVO', model: 'vivo X500 Pro Max', page: '/vivo-repair', issues: ['屏幕更换', '电池更换', '摄像头维修'] },
   { brand: 'VIVO', model: 'vivo X500 Pro', page: '/vivo-repair', issues: ['屏幕更换', '电池更换', '摄像头维修'] },
   { brand: 'VIVO', model: 'vivo X500', page: '/vivo-repair', issues: ['屏幕更换', '电池更换'] },
@@ -438,6 +445,8 @@ const modelDB = [
   { brand: 'VIVO', model: 'Y100', page: '/vivo-repair', issues: ['屏幕更换', '电池更换'] },
 
   // === OnePlus ===
+  { brand: 'OnePlus', model: 'OnePlus Turbo 7 Pro', page: '/oneplus-repair', issues: ['屏幕更换', '电池更换', '主板维修'] },
+  { brand: 'OnePlus', model: 'OnePlus Turbo 7', page: '/oneplus-repair', issues: ['屏幕更换', '电池更换'] },
   { brand: 'OnePlus', model: 'OnePlus 16', page: '/oneplus-repair', issues: ['屏幕更换', '电池更换', '摄像头维修'] },
   { brand: 'OnePlus', model: 'OnePlus 15', page: '/oneplus-repair', issues: ['屏幕更换', '电池更换', '摄像头维修'] },
   { brand: 'OnePlus', model: 'OnePlus 13', page: '/oneplus-repair', issues: ['屏幕更换', '电池更换', '摄像头维修'] },
@@ -483,6 +492,13 @@ const modelDB = [
   { brand: 'Google', model: 'Pixel Fold', page: '/google-repair', issues: ['内屏更换', '外屏更换', '铰链维修', '电池更换'] },
 
   // === Honor ===
+  { brand: 'Honor', model: 'Honor X90 Pro Max', page: '/honor-repair', issues: ['屏幕更换', '电池更换', '后盖更换'] },
+  { brand: 'Honor', model: 'Honor 700 Pro', page: '/honor-repair', issues: ['屏幕更换', '电池更换', '摄像头维修'] },
+  { brand: 'Honor', model: 'Honor 700', page: '/honor-repair', issues: ['屏幕更换', '电池更换'] },
+  { brand: 'Honor', model: 'Honor 700S', page: '/honor-repair', issues: ['屏幕更换', '电池更换'] },
+  { brand: 'Honor', model: 'Honor WIN2', page: '/honor-repair', issues: ['屏幕更换', '电池更换', '主板维修'] },
+  { brand: 'Honor', model: 'Honor WIN RT2', page: '/honor-repair', issues: ['屏幕更换', '电池更换', '主板维修'] },
+  { brand: 'Honor', model: 'Honor WIN Turbo2', page: '/honor-repair', issues: ['屏幕更换', '电池更换'] },
   { brand: 'Honor', model: 'Honor Magic9 Pro Max', page: '/honor-repair', issues: ['屏幕更换', '电池更换', '摄像头维修'] },
   { brand: 'Honor', model: 'Honor Magic9', page: '/honor-repair', issues: ['屏幕更换', '电池更换'] },
   { brand: 'Honor', model: 'Honor Magic9 超能版', page: '/honor-repair', issues: ['屏幕更换', '电池更换', '主板维修'] },
@@ -529,6 +545,7 @@ const modelDB = [
   { brand: 'Honor', model: 'Honor X7b', page: '/honor-repair', issues: ['屏幕更换', '电池更换'] },
   { brand: 'Honor', model: 'Honor X8b', page: '/honor-repair', issues: ['屏幕更换', '电池更换'] },
   { brand: 'Honor', model: '荣耀平板20', page: '/tablet-repair', issues: ['屏幕碎', '电池不耐用'] },
+  { brand: 'Honor', model: 'Honor Pad X10 Note', page: '/tablet-repair', issues: ['屏幕碎', '电池不耐用'] },
   { brand: 'Honor', model: 'Honor Pad GT2 Pro', page: '/tablet-repair', issues: ['屏幕碎', '电池不耐用'] },
 
   // === Realme ===
@@ -568,7 +585,12 @@ const modelDB = [
   { brand: 'Realme', model: 'Realme C53', page: '/realme-repair', issues: ['屏幕更换', '电池更换'] },
 
   // === 电脑品牌 ===
+  // --- Samsung ---
+  { brand: 'Samsung', model: 'Galaxy Book6 14" (2026)', page: '/samsung-repair', issues: ['屏幕更换', '电池更换', '系统重装'] },
+
   // --- Lenovo ---
+  { brand: 'Lenovo', model: 'ThinkBook 14x (2026)', page: '/lenovo-repair', issues: ['屏幕更换', '电池更换', '键盘更换', '系统重装'] },
+  { brand: 'Lenovo', model: 'IdeaPad Vibe 14AHP12 (2026)', page: '/lenovo-repair', issues: ['屏幕更换', '电池更换', '内存升级'] },
   { brand: 'Lenovo', model: 'ThinkPad X1 Carbon Gen 14', page: '/lenovo-repair', issues: ['屏幕更换', '电池更换', '键盘更换', '系统重装'] },
   { brand: 'Lenovo', model: 'Yoga Slim 7x Gen 11', page: '/lenovo-repair', issues: ['屏幕更换', '电池更换', '系统重装'] },
   { brand: 'Lenovo', model: 'ThinkPad T14p Gen 4', page: '/lenovo-repair', issues: ['屏幕更换', '电池更换', '键盘更换', '系统重装'] },
@@ -659,6 +681,7 @@ const modelDB = [
   { brand: 'HP', model: '暗影精灵 2025', page: '/hp-repair', issues: ['清灰换硅脂', '屏幕更换', '电池更换', '散热改造'] },
 
   // --- ASUS ---
+  { brand: 'ASUS', model: 'TUF Gaming A14 (2026)', page: '/asus-repair', issues: ['清灰换硅脂', '屏幕更换', '电池更换'] },
   { brand: 'ASUS', model: 'ProArt P14 (2026, RTX Spark)', page: '/asus-repair', issues: ['屏幕更换', '电池更换', '清灰'] },
   { brand: 'ASUS', model: 'Zenbook 14 (2026)', page: '/asus-repair', issues: ['屏幕更换', '电池更换', '系统重装'] },
   { brand: 'ASUS', model: 'Vivobook S14 S5408', page: '/asus-repair', issues: ['屏幕更换', '电池更换', '系统重装'] },
@@ -709,6 +732,7 @@ const modelDB = [
   { brand: 'Acer', model: 'Extensa系列', page: '/acer-repair', issues: ['电池更换', '屏幕更换', '清灰'] },
 
   // --- MSI ---
+  { brand: 'MSI', model: 'Prestige N16 Flip AI+ (2026)', page: '/msi-repair', issues: ['屏幕更换', '电池更换', '铰链维修', '清灰换硅脂'] },
   { brand: 'MSI', model: 'Stealth 18 (2025)', page: '/msi-repair', issues: ['清灰换硅脂', '屏幕更换', '散热改造', '电池更换'] },
   { brand: 'MSI', model: 'Stealth 16 (2025)', page: '/msi-repair', issues: ['清灰换硅脂', '屏幕更换', '散热改造'] },
   { brand: 'MSI', model: 'Stealth 18 2025', page: '/msi-repair', issues: ['清灰换硅脂', '屏幕更换', '散热改造'] },
@@ -796,6 +820,7 @@ const modelDB = [
   { brand: 'Nothing', model: 'Phone 1', page: '/phone-repair', issues: ['屏幕更换', '电池更换', '充电口维修'] },
   { brand: 'Nothing', model: 'CMF Phone 1', page: '/phone-repair', issues: ['屏幕更换', '电池更换'] },
   { brand: 'Sharp', model: 'AQUOS R11', page: '/phone-repair', issues: ['屏幕更换', '电池更换', '摄像头维修'] },
+  { brand: 'Motorola', model: 'Moto Signature 27', page: '/phone-repair', issues: ['屏幕更换', '电池更换', '摄像头维修'] },
   { brand: 'Motorola', model: 'Moto Edge 70 Pro', page: '/phone-repair', issues: ['屏幕更换', '电池更换', '摄像头维修'] },
   { brand: 'Motorola', model: 'Moto Edge 70 Fusion', page: '/phone-repair', issues: ['屏幕更换', '电池更换'] },
   { brand: 'Motorola', model: 'Moto g37', page: '/phone-repair', issues: ['屏幕更换', '电池更换'] },

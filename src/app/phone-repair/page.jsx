@@ -32,7 +32,7 @@ export default function PhoneRepair() {
     { name: 'SHARP', page: '/phone-repair', gradient: 'from-sky-700 to-sky-600', icon: '📱',
       models: 'AQUOS R11/R10/R9', desc: t('夏普日系手机维修', 'Sharp (Japan) phone repair') },
     { name: 'Motorola', page: '/#services', gradient: 'from-indigo-600 to-indigo-500', icon: '📱',
-      models: 'Moto g37/Edge 70/Edge 50/Razr 系列', desc: t('摩托罗拉全系维修', 'Motorola full repair') },
+      models: 'Signature 27 / Moto g37 / Edge 70 / Edge 50 / Razr 系列', desc: t('摩托罗拉全系维修', 'Motorola full repair') },
     { name: 'ROG Phone (ASUS)', page: '/#services', gradient: 'from-rose-700 to-rose-600', icon: '🎮',
       models: 'ROG Phone 9/8/7/6', desc: t('华硕ROG游戏手机维修', 'ASUS ROG gaming phone repair') },
     { name: 'RedMagic', page: '/#services', gradient: 'from-red-800 to-red-700', icon: '🎮',
