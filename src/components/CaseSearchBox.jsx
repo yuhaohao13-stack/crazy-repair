@@ -58,7 +58,7 @@ export default function CaseSearchBox({ articles }) {
       ) : (
         <div className="grid sm:grid-cols-2 gap-3">
           {filtered.map(c => (
-            <a key={c.id} href={`/cases/${c.id}`} className="group bg-gray-50 hover:bg-blue-50/60 rounded-xl border border-gray-100 hover:border-blue-200 transition-colors px-4 py-3 flex items-start gap-2">
+            <a key={c.id} href={`${en ? '/en' : ''}/cases/${c.id}`} className="group bg-gray-50 hover:bg-blue-50/60 rounded-xl border border-gray-100 hover:border-blue-200 transition-colors px-4 py-3 flex items-start gap-2">
               {c.images && c.images.length > 0 ? (
                 <img src={c.images[0]} alt={c.title} loading="lazy" className="w-20 h-14 object-cover rounded-lg border border-gray-200 shrink-0" />
               ) : (

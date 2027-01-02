@@ -4,13 +4,14 @@ export const metadata = {
   openGraph: {
     title: 'Crazy Repair Schematic Library — Video (138GB, 126 encrypted packs)',
     description: '138GB offline repair schematic library, 126 encrypted packs: boardview, schematic PDFs, HD images, repair photos, BIOS/EC. One machine, one code, lifetime use and free lifetime updates.',
-    url: 'https://www.crazy-repair.com/schematic/video-en',
+    url: 'https://www.crazy-repair.com/en/schematic/video',
     siteName: 'Crazy Repair',
     type: 'website',
     locale: 'en_US',
     images: [{ url: 'https://www.crazy-repair.com/videos/schematic-intro-en-poster.jpg' }],
   },
   twitter: { card: 'summary_large_image', title: 'Crazy Repair Schematic Library — Video', description: '138GB offline repair schematic library · 126 encrypted packs', images: ['https://www.crazy-repair.com/videos/schematic-intro-en-poster.jpg'] },
+  alternates: { canonical: 'https://www.crazy-repair.com/en/schematic/video', languages: { 'zh-CN': 'https://www.crazy-repair.com/schematic/video', en: 'https://www.crazy-repair.com/en/schematic/video', 'x-default': 'https://www.crazy-repair.com/schematic/video' } },
 }
 
 import Navbar from '@/components/Navbar'

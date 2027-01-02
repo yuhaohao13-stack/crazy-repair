@@ -1,4 +1,7 @@
-export const metadata = {
+import { getSiteLang } from '@/lib/site-lang'
+import SchematicVideoEnPage from '../video-en/page'
+
+const ZH_META = {
   title: 'Crazy维修 图纸库 · 视频介绍（中文）',
   description: '138GB 离线维修图纸库，126 个加密图纸包：点位图、原理图 PDF、高清图、维修彩图、BIOS/EC。一机一码，终身使用 + 终身免费更新。',
   openGraph: {
@@ -13,6 +16,36 @@ export const metadata = {
   twitter: { card: 'summary_large_image', title: 'Crazy维修 图纸库 — 视频介绍', description: '138GB 离线维修图纸库 · 126 个加密图纸包', images: ['https://www.crazy-repair.com/videos/schematic-intro-cn-poster.jpg'] },
 }
 
+const EN_META = {
+  title: 'Crazy Repair Schematic Library — Video (English)',
+  description: '138GB offline repair schematic library, 126 encrypted packs: boardview files, schematic PDFs, HD images, repair photos, BIOS/EC. One machine, one code, lifetime use and free lifetime updates.',
+  openGraph: {
+    title: 'Crazy Repair Schematic Library — Video (138GB, 126 encrypted packs)',
+    description: '138GB offline repair schematic library, 126 encrypted packs: boardview, schematic PDFs, HD images, repair photos, BIOS/EC. One machine, one code, lifetime use and free lifetime updates.',
+    url: 'https://www.crazy-repair.com/en/schematic/video',
+    siteName: 'Crazy Repair',
+    type: 'website',
+    locale: 'en_US',
+    images: [{ url: 'https://www.crazy-repair.com/videos/schematic-intro-en-poster.jpg' }],
+  },
+  twitter: { card: 'summary_large_image', title: 'Crazy Repair Schematic Library — Video', description: '138GB offline repair schematic library · 126 encrypted packs', images: ['https://www.crazy-repair.com/videos/schematic-intro-en-poster.jpg'] },
+}
+
+export async function generateMetadata() {
+  const { lang } = await getSiteLang()
+  return {
+    ...(lang === 'en' ? EN_META : ZH_META),
+    alternates: {
+      canonical: lang === 'en' ? 'https://www.crazy-repair.com/en/schematic/video' : 'https://www.crazy-repair.com/schematic/video',
+      languages: {
+        'zh-CN': 'https://www.crazy-repair.com/schematic/video',
+        en: 'https://www.crazy-repair.com/en/schematic/video',
+        'x-default': 'https://www.crazy-repair.com/schematic/video',
+      },
+    },
+  }
+}
+
 import Navbar from '@/components/Navbar'
 import SharePost from '@/components/SharePost'
 
@@ -24,7 +57,9 @@ const S = {
   a: { color: '#0b62d6', textDecoration: 'underline', wordBreak: 'break-all' },
 }
 
-export default function SchematicVideoCnPage() {
+export default async function SchematicVideoCnPage() {
+  const { lang } = await getSiteLang()
+  if (lang === 'en') return <SchematicVideoEnPage />
   return (
     <>
       <Navbar />

@@ -13,7 +13,6 @@ const STATIC_PATHS = [
   '/services',
   '/schematic',
   '/schematic/video',
-  '/schematic/video-en',
   '/reviews',
   '/board',
   '/lcd',
